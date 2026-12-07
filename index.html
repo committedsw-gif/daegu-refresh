@@ -1,0 +1,3967 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 대구지역 사회복지기관 스마트워크 지원사업 「새로고침」</title>
+
+  <!-- Noto Sans KR 폰트 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1A2B3C',
+              light: '#243B53',
+              dark: '#101D2A',
+            },
+            tealbrand: {
+              DEFAULT: '#008080',
+              light: '#0D9488',
+              soft: '#E6F4F4',
+              dark: '#006666',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* 한글 가독성 향상 및 인쇄 전용 레이아웃 설정 */
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #consent-print-area,
+      #consent-print-area * {
+        visibility: visible !important;
+      }
+      #consent-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-tealbrand/20 selection:text-navy min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 상단 고정 내비게이션 바 (Sticky Header - 5개 탭)                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- 브랜드 로고 -->
+        <button
+          type="button"
+          onclick="switchView('poster')"
+          class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0"
+        >
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy to-tealbrand flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight min-w-0">
+            <span class="block text-[11px] font-semibold text-tealbrand tracking-tight">대구광역시달구벌종합복지관</span>
+            <span class="block text-sm sm:text-base font-extrabold text-navy tracking-tight truncate">대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」</span>
+          </div>
+        </button>
+
+        <!-- 데스크톱 내비게이션 탭 (5개) -->
+        <nav class="hidden lg:flex items-center gap-1 shrink-0" aria-label="주 메뉴">
+          <button type="button" data-nav="poster" onclick="switchView('poster')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">
+            사업안내 포스터
+          </button>
+          <button type="button" data-nav="apply" onclick="switchView('apply')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">
+            참가 신청
+          </button>
+          <button type="button" data-nav="check" onclick="switchView('check')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">
+            접수 확인
+          </button>
+          <button type="button" data-nav="qna" onclick="switchView('qna')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">
+            문의 게시판
+          </button>
+          <button type="button" data-nav="admin" onclick="switchView('admin')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            관리자
+          </button>
+        </nav>
+
+        <!-- 모바일·태블릿 빠른 신청 버튼 -->
+        <div class="flex lg:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="switchView('apply')"
+            class="px-3.5 py-2 rounded-xl bg-tealbrand text-white text-xs font-bold shadow-sm active:scale-95 transition whitespace-nowrap"
+          >
+            신청하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 모바일·태블릿 가로 탭 바 (5개) -->
+      <nav class="flex lg:hidden items-center justify-between gap-1 pb-2.5 overflow-x-auto" aria-label="모바일 주 메뉴">
+        <button type="button" data-nav-mobile="poster" onclick="switchView('poster')" class="nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center transition">
+          사업 안내
+        </button>
+        <button type="button" data-nav-mobile="apply" onclick="switchView('apply')" class="nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center transition">
+          참가 신청
+        </button>
+        <button type="button" data-nav-mobile="check" onclick="switchView('check')" class="nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center transition">
+          접수 확인
+        </button>
+        <button type="button" data-nav-mobile="qna" onclick="switchView('qna')" class="nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center transition">
+          문의 Q&amp;A
+        </button>
+        <button type="button" data-nav-mobile="admin" onclick="switchView('admin')" class="nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center transition">
+          관리자
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: 사업안내 포스터 (Interactive Web Poster / Landing Page)          -->
+  <!-- ===================================================================== -->
+  <main id="view-poster" class="view-section pb-28 flex-1">
+    <!-- 1. 히어로 섹션 -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy via-[#1D394C] to-tealbrand text-white">
+      <!-- 배경 장식 요소 -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-300 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-300 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-medium text-teal-100 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+          2027 대구사회복지공동모금회지원사업
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-snug sm:leading-tight mb-5">
+          대구지역 사회복지기관 AI·업무자동화<br class="hidden sm:inline" />
+          스마트워크 지원사업 <span class="text-teal-300">「새로고침」</span>
+        </h1>
+
+        <p class="text-[clamp(10px,2.4vw,20px)] text-slate-300 font-normal tracking-tight whitespace-nowrap mx-auto mb-9 leading-relaxed">
+          행정 업무는 스마트하게 자동화하고, 이용자에게 더 집중하는 사회복지현장을 함께 만듭니다.
+        </p>
+
+        <!-- 히어로 CTA 버튼 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            type="button"
+            onclick="switchView('apply')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-navy font-extrabold text-base shadow-lg hover:bg-teal-50 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="file-pen-line" class="w-5 h-5 text-tealbrand"></i>
+            참가 신청하기
+          </button>
+          <a
+            href="#schedule-section"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-base transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            교육 일정 보기
+          </a>
+        </div>
+
+        <!-- 핵심 요약 스트립 -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto text-left">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+            <div class="text-xs text-teal-200 font-medium mb-1">모집 규모</div>
+            <div class="text-base sm:text-lg font-bold">대구 10개 기관</div>
+            <div class="text-[11px] text-slate-300">주관 포함 총 11개소·12명</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+            <div class="text-xs text-teal-200 font-medium mb-1">집합 실습</div>
+            <div class="text-base sm:text-lg font-bold">8회 · 48시간</div>
+            <div class="text-[11px] text-slate-300">1.14~3.4 (1인 1PC)</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+            <div class="text-xs text-teal-200 font-medium mb-1">방문 컨설팅</div>
+            <div class="text-base sm:text-lg font-bold">기관별 2회 방문</div>
+            <div class="text-[11px] text-slate-300">4~10월 상·하반기 진단</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+            <div class="text-xs text-teal-200 font-medium mb-1">참가 비용</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-300">전액 무료</div>
+            <div class="text-[11px] text-slate-300">웰컴키트·다과·사례집 지원</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 참여 혜택 (3 Cards) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-sky-50 text-navy flex items-center justify-center mb-4">
+            <i data-lucide="laptop" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-lg font-extrabold text-navy mb-2">48시간 1인 1PC 실습 + 맞춤 방문</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            복지관 5층 IT교육실 실습 후 전문강사가 직접 방문해 우리 기관 실제 업무에 자동화 도구를 적용합니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+            <i data-lucide="network" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-lg font-extrabold text-navy mb-2">대구 최초 실행형 네트워크</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            집합교육–기관방문–격월 간담회(5회)–성과공유회·사례집(E-Book) 발간까지 이어지는 지속가능 모델입니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-tealbrand-soft text-tealbrand flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-lg font-extrabold text-navy mb-2">참가비 전액 무료</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            1년 장기 디지털 전환 교육·방문 컨설팅·스마트워크 웰컴키트·성과공유 사례집까지 전액 지원합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 모집 개요 카드 -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-navy px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-white">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-teal-300"></i>
+            <h2 class="text-lg sm:text-xl font-extrabold">참여기관 모집 개요</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-tealbrand/30 text-teal-100 border border-teal-400/30 w-fit">
+            모집 예정 시기: 2026년 12월
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand-soft text-tealbrand flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-400 mb-1">모집 대상</h3>
+              <p class="text-base font-bold text-navy">대구광역시 소재 사회복지기관·시설 10개소</p>
+              <p class="text-sm text-slate-600 mt-1">기관당 핵심 실무자 1명 참여 (주관기관 1개소·2명 포함 총 11개소 12명 운영)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand-soft text-tealbrand flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-400 mb-1">필수 참여 요건</h3>
+              <p class="text-base font-bold text-navy">기관장 사업 참여 및 시스템 전환 동의 필수</p>
+              <p class="text-sm text-slate-600 mt-1">집합실습교육(8회)·기관 방문 컨설팅(2회)·네트워크 간담회(5회)·사전(1월)/사후(10월) 설문 전 일정 참여 가능 기관</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand-soft text-tealbrand flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="calendar-range" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-400 mb-1">사업 기간</h3>
+              <p class="text-base font-bold text-navy">2027년 1월 1일 ~ 12월 31일 (총 12개월)</p>
+              <p class="text-sm text-slate-600 mt-1">1~3월 집합실습 집중교육 → 4~10월 기관 방문 적용 → 11~12월 성과공유회</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand-soft text-tealbrand flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-400 mb-1">집합교육 장소</h3>
+              <p class="text-base font-bold text-navy">대구광역시달구벌종합복지관 5층 IT교육실</p>
+              <p class="text-sm text-slate-600 mt-1">최대 12명 동시 1인 1PC 실습 전용 전산교육실 운영</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 상세 일정 및 인터랙티브 커리큘럼 탭 -->
+    <section id="schedule-section" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 scroll-mt-24">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand-soft text-tealbrand text-xs font-bold mb-2">
+          YEARLY ROADMAP &amp; CURRICULUM
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">단계별 교육 일정 및 세부 커리큘럼</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          단순 특강이 아닌 <strong class="text-navy">‘실습–현장적용–네트워크–확산’</strong>의 1년 완결형 프로그램입니다.
+        </p>
+      </div>
+
+      <!-- 커리큘럼 탭 버튼 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          data-curr-tab="basic"
+          onclick="switchCurriculumTab('basic')"
+          class="curr-tab-btn p-4 rounded-2xl border text-left transition-all"
+        >
+          <span class="block text-xs font-bold uppercase tracking-wide opacity-80">STEP 1-1</span>
+          <span class="block text-sm sm:text-base font-extrabold mt-0.5">기본교육</span>
+          <span class="block text-xs mt-1 opacity-85">1~2월 · 4회 (24시간)</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-curr-tab="advanced"
+          onclick="switchCurriculumTab('advanced')"
+          class="curr-tab-btn p-4 rounded-2xl border text-left transition-all"
+        >
+          <span class="block text-xs font-bold uppercase tracking-wide opacity-80">STEP 1-2</span>
+          <span class="block text-sm sm:text-base font-extrabold mt-0.5">심화교육</span>
+          <span class="block text-xs mt-1 opacity-85">2~3월 · 4회 (24시간)</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-curr-tab="custom"
+          onclick="switchCurriculumTab('custom')"
+          class="curr-tab-btn p-4 rounded-2xl border text-left transition-all"
+        >
+          <span class="block text-xs font-bold uppercase tracking-wide opacity-80">STEP 2</span>
+          <span class="block text-sm sm:text-base font-extrabold mt-0.5">기관 맞춤형 교육</span>
+          <span class="block text-xs mt-1 opacity-85">4~10월 · 기관별 2회</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-curr-tab="network"
+          onclick="switchCurriculumTab('network')"
+          class="curr-tab-btn p-4 rounded-2xl border text-left transition-all"
+        >
+          <span class="block text-xs font-bold uppercase tracking-wide opacity-80">STEP 3</span>
+          <span class="block text-sm sm:text-base font-extrabold mt-0.5">네트워크 &amp; 성과공유</span>
+          <span class="block text-xs mt-1 opacity-85">3~12월 · 간담회 5회+공유회</span>
+        </button>
+      </div>
+
+      <!-- 탭 패널 컨테이너 -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <!-- TAB 1: 기본교육 -->
+        <div id="curr-panel-basic" class="curr-panel">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-tealbrand bg-tealbrand-soft px-3 py-1 rounded-full mb-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                2027. 1. 14.(목) ~ 2. 4.(목) 매주 목요일 10:00~17:00
+              </div>
+              <h3 class="text-xl font-extrabold text-navy">기본교육: 클라우드 기반 스마트워크 &amp; 협업 체계 구축</h3>
+              <p class="text-sm text-slate-600 mt-1">구글 워크스페이스를 중심으로 개인 PC 중심의 자료 관리를 조직 협업 체계로 전환합니다. (복지관 5층 IT교육실)</p>
+            </div>
+            <div class="shrink-0 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">총 교육시수</div>
+              <div class="text-lg font-extrabold text-navy">4회 · 24시간</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">1회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 1. 14.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">스마트워크 이해 및 클라우드 협업 설계</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>스마트워크의 목적과 사회복지 현장 적용 방향</li>
+                <li>구글 워크스페이스 업무적용 지도 그리기</li>
+                <li>조직계정과 개인계정의 차이 및 보안 이해</li>
+                <li>공유 드라이브 기반 클라우드 협업 방식 이해</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">2회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 1. 21.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">문서 표준화 및 일정·알림 자동화</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>구글 문서편집기 공동작업 실무 활용</li>
+                <li>기관 주요 행정 서식의 템플릿화</li>
+                <li>구글 캘린더 팀 일정 운영 규칙 수립</li>
+                <li>사업 일정 및 사례관리 알림 자동화</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">3회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 1. 28.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">조직 권한 관리 및 기관 인트라넷 구축</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>관리 콘솔을 통한 조직단위(OU) 설계 및 권한부여</li>
+                <li>구글 킵(Keep) 및 구글 지도 현장 업무 연동</li>
+                <li>구글 사이트 도구를 활용한 기관 인트라넷 구축</li>
+                <li>부서별 업무 폴더 체계 수립</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">4회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 2. 4.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">소통·설문·미디어 통합 협업 워크플로우</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>지메일(Gmail) 라벨·필터 자동 분류 활용</li>
+                <li>구글 미트(Meet) 및 구글 비즈(Vids) 활용</li>
+                <li>구글 설문지 기반 참여자 조사 및 자동 집계</li>
+                <li>구글 포토 및 구글 챗·슬랙 병행 활용법</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 심화교육 -->
+        <div id="curr-panel-advanced" class="curr-panel hidden">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand bg-tealbrand-soft px-3 py-1 rounded-full">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  2027. 2. 11.(목) ~ 3. 4.(목) 매주 목요일 10:00~17:00
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-700"></i>
+                  ※ 단, 2월 마지막 주는 2월 24일(수) 진행
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy">심화교육: 생성형 AI·바이브코딩·에이전틱 AI 업무도구 제작</h3>
+              <p class="text-sm text-slate-600 mt-1">반복 행정업무를 자동화 흐름으로 설계하고, 교육 종료 시 본인 업무에 바로 적용할 수 있는 자동화 도구 1개 이상을 직접 제작·배포합니다.</p>
+            </div>
+            <div class="shrink-0 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">총 교육시수</div>
+              <div class="text-lg font-extrabold text-navy">4회 · 24시간</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">1회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 2. 11.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">바이브코딩 입문 및 업무 웹도구 배포</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>구글 AI 스튜디오(Google AI Studio) 바이브코딩 실습</li>
+                <li>사회복지 현장 맞춤 미니 웹도구 기획 및 제작</li>
+                <li>깃허브(GitHub) + 버셀(Vercel) 연동 업무도구 시제품 배포</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">2회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 2. 18.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">데이터 자동화 기반 구축 &amp; 에이전트 AI 실습</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>구글 스프레드시트 업무 자동화 데이터 기반 만들기</li>
+                <li>피벗 테이블로 사업 실적 및 후원 현황 자동 집계</li>
+                <li>에이전트 AI 도구 활용 및 업무자동화 프로세스 실습</li>
+              </ul>
+            </div>
+
+            <!-- 3회차 수요일 진행 특별 강조 -->
+            <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/50 p-5 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">3회차</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[11px] font-extrabold">수요일 진행 주의</span>
+                </div>
+                <span class="text-sm font-extrabold text-amber-900">2027. 2. 24.(수) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">파이어베이스 바이브코딩 &amp; 멀티 에이전트 대량 자동화</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                <li>파이어베이스(Firebase) 연동 바이브코딩 실무 구현</li>
+                <li>멀티 에이전트 협업 구조 및 대량 작업 자동화</li>
+                <li>구글 워크스페이스 CLI 실습으로 반복 행정 단축</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-5 hover:border-tealbrand/50 transition">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">4회차</span>
+                <span class="text-sm font-bold text-tealbrand">2027. 3. 4.(목) 10:00~17:00</span>
+              </div>
+              <h4 class="font-bold text-navy mb-2">에이전틱 AI 서버 &amp; 기관 지식베이스 완성</h4>
+              <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>에이전틱 AI 서버 구축 및 안전한 업무 연결</li>
+                <li>개인·기관 지식베이스(외장 두뇌) 설계 및 검색 연동</li>
+                <li>참여자별 최종 자동화 결과물 공유 및 과정 정리</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 기관 맞춤형 교육 -->
+        <div id="curr-panel-custom" class="curr-panel hidden">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-tealbrand bg-tealbrand-soft px-3 py-1 rounded-full mb-2">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                2027년 4월 ~ 10월 · 전문강사 기관 직접 방문
+              </div>
+              <h3 class="text-xl font-extrabold text-navy">기관 맞춤형 방문 교육·컨설팅 (기관별 2회)</h3>
+              <p class="text-sm text-slate-600 mt-1">참여기관 실무자와 임직원이 함께 우리 기관의 실제 업무자료를 바탕으로 디지털 환경을 진단하고 자동화를 정착시킵니다.</p>
+            </div>
+            <div class="shrink-0 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">방문 지원</div>
+              <div class="text-lg font-extrabold text-navy">기관별 2회 (회당 2시간)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+              <span class="inline-block px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold mb-3">상반기 방문 (1차 진단·설계)</span>
+              <h4 class="text-base font-extrabold text-navy mb-3">디지털 환경 진단 &amp; 우선 개선과제 적용</h4>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                <li>기관 디지털 업무환경 및 업무프로세스 정밀 진단</li>
+                <li>공유드라이브 구조 및 팀 협업체계 맞춤 설계</li>
+                <li>기관 실제 업무자료를 활용한 공동작성·서식 템플릿화</li>
+                <li>반복 행정업무 발굴 및 기관별 스마트워크 실행계획 수립</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-tealbrand-soft/40 p-6">
+              <span class="inline-block px-3 py-1 rounded-lg bg-tealbrand text-white text-xs font-bold mb-3">하반기 방문 (2차 고도화·성과정리)</span>
+              <h4 class="text-base font-extrabold text-navy mb-3">자동화 고도화, 안전 활용 교육 &amp; 성과 정리</h4>
+              <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+                <li>상반기 구축한 업무환경 및 자동화 도구 현장 보완·고도화</li>
+                <li>AI 활용 시 <strong>개인정보 보호·권한관리·결과 검증</strong> 안전 활용 교육</li>
+                <li>개별기관 적용 현황 점검 및 조직 정착 방안 컨설팅</li>
+                <li>기관별 스마트워크 변화를 <strong>Before → 변화 → After</strong> 성과로 체계화</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 네트워크 & 성과공유회 -->
+        <div id="curr-panel-network" class="curr-panel hidden">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-tealbrand bg-tealbrand-soft px-3 py-1 rounded-full mb-2">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                2027년 3월 ~ 12월 · 참여기관 상호학습 &amp; 지역 확산
+              </div>
+              <h3 class="text-xl font-extrabold text-navy">정기 네트워크 간담회 &amp; 성과공유회</h3>
+              <p class="text-sm text-slate-600 mt-1">혼자 고민하지 않고 11개 참여기관이 시행착오와 도구를 공유하며 대구지역 사회복지현장 전체로 성과를 확산합니다.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-slate-200 p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center">
+                  <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-navy">정기 네트워크 간담회 (연 5회)</h4>
+                  <p class="text-xs font-semibold text-tealbrand">3월 · 5월 · 7월 · 9월 · 11월 진행</p>
+                </div>
+              </div>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                <li>참여자 전원 <strong>스마트워크 웰컴키트</strong> 제공 및 다과·식사 지원</li>
+                <li>기관별 적용 과제, 제작한 AI·자동화 도구, 시행착오 상호 피드백</li>
+                <li>미니 해커톤 사례발표 준비 및 지속가능한 후속 학습모임 운영</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-tealbrand text-white flex items-center justify-center">
+                  <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-navy">성과공유회 &amp; 실천 사례집(E-Book)</h4>
+                  <p class="text-xs font-semibold text-tealbrand">2027년 11월 ~ 12월 개최·배포</p>
+                </div>
+              </div>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                <li>참여기관 및 대구 유관기관 실무자·지역주민 <strong>80명 규모 성과공유회</strong></li>
+                <li>기관별 업무자동화 도구, 템플릿, Before-After 변화사례 발표</li>
+                <li><strong>스마트워크 성과공유 사례집(E-Book)</strong> 제작 및 대구 <strong>200개소 배포</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 참여기관 선정 절차 및 기준 (3-Step Visual) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-slate-200/80 text-navy text-xs font-bold mb-2">
+          SELECTION PROCESS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">참여기관 선정 절차 및 심사 기준</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          신청 기관이 모집 정원(10개소)을 초과할 경우 공정한 3단계 심사를 통해 선정합니다. <strong class="font-bold text-navy">최종 선정기관은 12월 29일(화) 발표예정</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 1단계 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-extrabold">STEP 01</span>
+            <span class="text-xs font-bold text-slate-400">Pass / Fail</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy mb-2">1단계: 기본 자격 적격성 심사</h3>
+          <ul class="text-sm text-slate-600 space-y-2">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-tealbrand shrink-0 mt-0.5"></i>
+              <span>대구광역시 소재 사회복지기관·시설</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-tealbrand shrink-0 mt-0.5"></i>
+              <span>기관장 참여 및 시스템 전환 동의서 제출</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-tealbrand shrink-0 mt-0.5"></i>
+              <span>교육·방문컨설팅·설문 전 일정 참여 확약</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2단계 -->
+        <div class="bg-white rounded-2xl border-2 border-tealbrand p-6 shadow-sm relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-tealbrand text-white text-xs font-extrabold">STEP 02</span>
+            <span class="text-xs font-bold text-tealbrand">100점 만점</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy mb-2">2단계: 선정위원회 정량·정성 심사</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5">
+            <li class="flex items-center justify-between"><span>① 업무개선·자동화 계획 구체성</span><strong class="text-navy">30점</strong></li>
+            <li class="flex items-center justify-between"><span>② 기관의 변화 의지 및 추진 동력</span><strong class="text-navy">25점</strong></li>
+            <li class="flex items-center justify-between"><span>③ 실무자 참여 적정성 및 지속성</span><strong class="text-navy">20점</strong></li>
+            <li class="flex items-center justify-between"><span>④ 사업 효과성 및 확산 가능성</span><strong class="text-navy">15점</strong></li>
+            <li class="flex items-center justify-between"><span>⑤ 디지털 전환 지원 시급성</span><strong class="text-navy">10점</strong></li>
+          </ul>
+        </div>
+
+        <!-- 3단계 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-extrabold">STEP 03</span>
+            <span class="text-xs font-bold text-slate-400">최종 확정</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy mb-2">3단계: 시설유형 균형 안배</h3>
+          <ul class="text-sm text-slate-600 space-y-2">
+            <li class="flex items-start gap-2">
+              <i data-lucide="scale" class="w-4 h-4 text-tealbrand shrink-0 mt-0.5"></i>
+              <span>특정 시설유형에 편중되지 않도록 선정 기관을 균형 배분</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="users-round" class="w-4 h-4 text-tealbrand shrink-0 mt-0.5"></i>
+              <span>중도 포기 대비 <strong>예비 기관(1~2개소)</strong> 별도 지정 운영 할 수 있음</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 푸터 -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16">
+      <div class="bg-navy text-slate-300 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-white font-extrabold text-lg mb-2">
+            <i data-lucide="refresh-cw" class="w-5 h-5 text-teal-300"></i>
+            대구광역시달구벌종합복지관
+          </div>
+          <p class="text-sm text-slate-300">
+            2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」
+          </p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/15 w-full md:w-auto">
+          <div class="text-xs text-teal-200 font-semibold mb-1">사업 신청 및 운영 문의</div>
+          <div class="text-sm sm:text-base font-bold text-white">지역사회개발팀 이문희</div>
+          <a href="tel:053-527-0226" class="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 font-extrabold text-base mt-1">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            053-527-0226/070-7772-7009
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 하단 플로팅 CTA 바 (포스터 화면 전용) -->
+    <div id="floating-cta" class="fixed bottom-4 left-0 right-0 z-30 px-4 pointer-events-none">
+      <div class="max-w-3xl mx-auto bg-navy/95 backdrop-blur-md text-white rounded-2xl shadow-2xl border border-white/15 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 pointer-events-auto">
+        <div class="min-w-0">
+          <p class="text-xs text-teal-300 font-semibold truncate">대구 10개 기관 선착순 마감 아님 · 심사 선정</p>
+          <p class="text-sm sm:text-base font-extrabold truncate">우리 기관의 스마트워크, 지금 시작하세요</p>
+        </div>
+        <button
+          type="button"
+          onclick="switchView('apply')"
+          class="shrink-0 px-5 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-extrabold text-sm shadow-md transition active:scale-95 flex items-center gap-1.5"
+        >
+          지금 참가 신청하기
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: 참가 신청 (Application Form linked 1:1 to Evaluation Criteria) -->
+  <!-- ===================================================================== -->
+  <main id="view-apply" class="view-section hidden py-8 sm:py-12 flex-1">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+
+      <!-- 신청 폼 래퍼 -->
+      <div id="apply-form-container">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-tealbrand-soft text-tealbrand text-xs font-bold mb-2">ONLINE APPLICATION</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">「새로고침」 참여기관 온라인 신청</h1>
+          <p class="text-sm text-slate-600 mt-1.5">
+            작성해 주신 내용은 선정위원회 100점 심사표와 1:1로 연계되어 평가됩니다. <span class="text-rose-600 font-semibold">*</span> 표시는 필수 입력 항목입니다.
+          </p>
+        </div>
+
+        <!-- 상단 안내 배너 + 기관장 동의서 다운로드/인쇄/미리보기 버튼 -->
+        <div class="bg-gradient-to-r from-navy to-[#214254] text-white rounded-2xl p-5 sm:p-6 mb-7 shadow-sm space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-teal-300"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-base">기관장 참여 동의서 제출 필수</h2>
+              <p class="text-xs sm:text-sm text-slate-200 mt-0.5 leading-relaxed">
+                아래 양식을 다운로드하거나 A4 인쇄하여 기관장 직인 날인 후 스캔/촬영본(PDF·JPG·PNG)을 첨부해 주세요.
+                <span class="text-teal-200 font-medium">(신청서에 입력한 기관·실무자 정보가 양식에 자동 반영됩니다)</span>
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="downloadConsentDocx()"
+              class="px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              양식 다운로드 (.docx)
+            </button>
+            <button
+              type="button"
+              onclick="printConsentForm()"
+              class="px-4 py-2.5 rounded-xl bg-white text-navy hover:bg-teal-50 font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="printer" class="w-4 h-4 text-tealbrand"></i>
+              A4 인쇄 / PDF 저장
+            </button>
+            <button
+              type="button"
+              onclick="openConsentModal()"
+              class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              양식 미리보기
+            </button>
+          </div>
+        </div>
+
+        <form id="application-form" novalidate class="space-y-7">
+          <!-- 섹션 1: 기관 정보 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+              <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">1</span>
+              <h2 class="text-lg font-extrabold text-navy">기관 기본 정보</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2">
+                <label for="orgName" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  기관명 <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="orgName"
+                  name="orgName"
+                  required
+                  placeholder="예) 대구광역시달구벌종합복지관"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div>
+                <label for="facilityType" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  시설유형 <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="facilityType"
+                  name="facilityType"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                >
+                  <option value="">시설유형을 선택하세요</option>
+                  <option value="장애인복지관">장애인복지관</option>
+                  <option value="종합사회복지관">종합사회복지관</option>
+                  <option value="노인복지관">노인복지관</option>
+                  <option value="장애인거주/주간이용시설">장애인거주/주간이용시설</option>
+                  <option value="노인복지시설">노인복지시설</option>
+                  <option value="가족센터/시니어클럽">가족센터/시니어클럽</option>
+                  <option value="기타 사회복지시설">기타 사회복지시설</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="district" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  소재지 (대구광역시 구·군) <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="district"
+                  name="district"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                >
+                  <option value="">구·군을 선택하세요</option>
+                  <option value="중구">중구</option>
+                  <option value="동구">동구</option>
+                  <option value="서구">서구</option>
+                  <option value="남구">남구</option>
+                  <option value="북구">북구</option>
+                  <option value="수성구">수성구</option>
+                  <option value="달서구">달서구</option>
+                  <option value="달성군">달성군</option>
+                  <option value="군위군">군위군</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="staffCount" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  상근 직원 수 (명) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="staffCount"
+                  name="staffCount"
+                  min="1"
+                  max="500"
+                  required
+                  placeholder="예) 18"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div>
+                <span class="block text-sm font-bold text-slate-700 mb-1.5">
+                  전산 전담인력 유무 <span class="text-rose-600">*</span>
+                </span>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-300 cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/60 transition">
+                    <input type="radio" name="hasItStaff" value="없음" required class="accent-tealbrand w-4 h-4" />
+                    <span class="text-sm font-semibold text-navy">없음</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-300 cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/60 transition">
+                    <input type="radio" name="hasItStaff" value="있음" required class="accent-tealbrand w-4 h-4" />
+                    <span class="text-sm font-semibold text-navy">있음</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 섹션 2: 참여 실무자 정보 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+              <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">2</span>
+              <h2 class="text-lg font-extrabold text-navy">참여 실무자 정보</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="applicantName" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  성명 <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="applicantName"
+                  name="applicantName"
+                  required
+                  placeholder="홍길동"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div>
+                <label for="applicantRole" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  부서 / 직위 <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="applicantRole"
+                  name="applicantRole"
+                  required
+                  placeholder="예) 기획운영팀 / 대리"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div>
+                <label for="applicantPhone" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  휴대전화 <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="applicantPhone"
+                  name="applicantPhone"
+                  required
+                  maxlength="13"
+                  placeholder="010-0000-0000"
+                  oninput="formatPhoneInput(this)"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div>
+                <label for="applicantEmail" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  이메일 <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="applicantEmail"
+                  name="applicantEmail"
+                  required
+                  placeholder="example@welfare.or.kr"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <span class="block text-sm font-bold text-slate-700 mb-2">
+                  현재 기관/개인에서 활용 중인 협업·AI 도구 (복수 선택 가능)
+                </span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/70 has-[:checked]:text-navy font-medium transition">
+                    <input type="checkbox" name="currentTools" value="구글 워크스페이스" class="accent-tealbrand w-4 h-4" />
+                    구글 워크스페이스
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/70 has-[:checked]:text-navy font-medium transition">
+                    <input type="checkbox" name="currentTools" value="MS 365" class="accent-tealbrand w-4 h-4" />
+                    MS 365
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/70 has-[:checked]:text-navy font-medium transition">
+                    <input type="checkbox" name="currentTools" value="노션/슬랙" class="accent-tealbrand w-4 h-4" />
+                    노션 / 슬랙
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/70 has-[:checked]:text-navy font-medium transition">
+                    <input type="checkbox" name="currentTools" value="챗GPT/제미나이 등 생성형 AI" class="accent-tealbrand w-4 h-4" />
+                    챗GPT·제미나이 등 생성형 AI
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm cursor-pointer hover:bg-slate-50 has-[:checked]:border-tealbrand has-[:checked]:bg-tealbrand-soft/70 has-[:checked]:text-navy font-medium transition">
+                    <input type="checkbox" name="currentTools" value="아직 도입 전" class="accent-tealbrand w-4 h-4" />
+                    아직 도입 전
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 섹션 3: 신청 동기 및 업무개선 계획 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                <h2 class="text-lg font-extrabold text-navy">신청 동기 및 업무개선 계획</h2>
+              </div>
+              <span class="text-xs font-semibold text-tealbrand bg-tealbrand-soft px-2.5 py-1 rounded-full">심사 핵심 평가 항목</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- 문항 1 -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                  <label for="answerChallenge" class="text-sm font-bold text-slate-700">
+                    ① 현재 기관에서 겪고 있는 가장 큰 행정·협업의 어려움 <span class="text-rose-600">*</span>
+                  </label>
+                  <span class="text-xs text-slate-500">권장 300~500자 | <strong id="count-challenge" class="text-tealbrand">0</strong>자</span>
+                </div>
+                <textarea
+                  id="answerChallenge"
+                  name="answerChallenge"
+                  rows="4"
+                  required
+                  oninput="updateCharCount('answerChallenge', 'count-challenge')"
+                  placeholder="예) 개인 PC와 카카오톡으로 업무 파일을 주고받아 버전 충돌이 잦고, 매월 사업 실적 취합 및 보고서 작성에 과도한 시간이 소요되어 이용자 대면 시간이 부족합니다."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                ></textarea>
+              </div>
+
+              <!-- 문항 2 -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                  <label for="answerAutomation" class="text-sm font-bold text-slate-700">
+                    ② 「새로고침」 사업을 통해 개선·자동화하고 싶은 구체적 업무 1~2가지 <span class="text-rose-600">*</span>
+                  </label>
+                  <span class="text-xs text-slate-500">권장 300~500자 | <strong id="count-automation" class="text-tealbrand">0</strong>자</span>
+                </div>
+                <textarea
+                  id="answerAutomation"
+                  name="answerAutomation"
+                  rows="4"
+                  required
+                  oninput="updateCharCount('answerAutomation', 'count-automation')"
+                  placeholder="예) 1) 구글 설문지+스프레드시트 연동을 통한 프로그램 참여 신청 및 만족도 자동 집계, 2) AI 활용 상담일지·사례회의록 초안 정리 및 공유 드라이브 권한 체계 구축"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                ></textarea>
+              </div>
+
+              <!-- 문항 3 -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                  <label for="answerSpread" class="text-sm font-bold text-slate-700">
+                    ③ 교육 수료 후 기관 내 정착 및 직원 전파·확산 계획 <span class="text-rose-600">*</span>
+                  </label>
+                  <span class="text-xs text-slate-500">권장 300자 내외 | <strong id="count-spread" class="text-tealbrand">0</strong>자</span>
+                </div>
+                <textarea
+                  id="answerSpread"
+                  name="answerSpread"
+                  rows="3"
+                  required
+                  oninput="updateCharCount('answerSpread', 'count-spread')"
+                  placeholder="예) 상·하반기 기관 방문 컨설팅에 전 직원이 참여하도록 일정 조율하고, 월 1회 내부 전달교육 및 부서별 스마트워크 매뉴얼을 제작하여 정착시키겠습니다."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 섹션 4: 필수 확약 및 서류 첨부 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+              <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">4</span>
+              <h2 class="text-lg font-extrabold text-navy">필수 확약 및 동의서 제출</h2>
+            </div>
+
+            <!-- 필수 체크박스 3종 -->
+            <div class="space-y-3 mb-6">
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-tealbrand/60 transition">
+                <input type="checkbox" id="agreeSchedule" required class="accent-tealbrand w-5 h-5 mt-0.5 shrink-0" />
+                <span class="text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-navy">[필수]</strong> 집합실습교육 8회(기본 1.14~2.4 / 심화 2.11~3.4, <strong class="text-amber-800">2월 24일 수요일 포함</strong>) 및 기관 방문 컨설팅 2회 전 일정 참여를 확약합니다.
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-tealbrand/60 transition">
+                <input type="checkbox" id="agreeNetwork" required class="accent-tealbrand w-5 h-5 mt-0.5 shrink-0" />
+                <span class="text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-navy">[필수]</strong> 정기 네트워크 간담회(5회), 사전(1월)·사후(10월) 성과 설문조사 및 성과공유회·사례집 제작 참여에 동의합니다.
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-tealbrand/60 transition">
+                <input type="checkbox" id="agreePrivacy" required class="accent-tealbrand w-5 h-5 mt-0.5 shrink-0" />
+                <span class="text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-navy">[필수]</strong> 사업 심사 및 운영 안내를 위한 개인정보 수집·이용에 동의합니다. (보유기간: 사업 종료 후 5년)
+                </span>
+              </label>
+            </div>
+
+            <!-- 파일 업로드 드롭존 -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2">
+                기관장 참여 동의서 첨부 (날인본 PDF / JPG / PNG) <span class="text-rose-600">*</span>
+              </label>
+              <div
+                id="file-dropzone"
+                onclick="document.getElementById('consentFile').click()"
+                class="border-2 border-dashed border-slate-300 hover:border-tealbrand hover:bg-tealbrand-soft/20 rounded-2xl p-6 text-center cursor-pointer transition"
+              >
+                <input
+                  type="file"
+                  id="consentFile"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  class="hidden"
+                  onchange="handleFileSelect(this.files[0])"
+                />
+                <div id="file-placeholder">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                  </div>
+                  <p class="text-sm font-bold text-navy">클릭하거나 파일을 이곳에 끌어다 놓으세요</p>
+                  <p class="text-xs text-slate-500 mt-1">PDF, JPG, PNG 파일 지원 (최대 10MB)</p>
+                </div>
+
+                <div id="file-selected-info" class="hidden">
+                  <div class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-tealbrand-soft border border-tealbrand/30 text-left max-w-full">
+                    <i data-lucide="file-check" class="w-6 h-6 text-tealbrand shrink-0"></i>
+                    <div class="min-w-0">
+                      <p id="selected-file-name" class="text-sm font-bold text-navy truncate"></p>
+                      <p id="selected-file-size" class="text-xs text-slate-600"></p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="clearSelectedFile(event)"
+                      class="p-1.5 rounded-lg hover:bg-white text-slate-500 hover:text-rose-600 transition"
+                      title="파일 삭제"
+                    >
+                      <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 제출 버튼 -->
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onclick="switchView('poster')"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-50 transition"
+            >
+              사업안내로 돌아가기
+            </button>
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-9 py-3.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2 active:scale-[0.99]"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              참가 신청서 최종 제출
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 제출 완료 화면 -->
+      <div id="apply-success-container" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-8 sm:p-10 text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mb-2">참가 신청이 정상 접수되었습니다!</h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-6">
+          선정 결과는 심사 완료 후 2026년 12월 말 개별 연락 및 홈페이지 공지를 통해 안내드립니다.
+        </p>
+
+        <div class="max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-7">
+          <div class="text-xs font-semibold text-slate-500 mb-1">발급된 접수번호</div>
+          <div class="flex items-center justify-center gap-3">
+            <span id="success-reg-id" class="text-2xl font-extrabold text-tealbrand tracking-wider">RF2027-003</span>
+            <button
+              type="button"
+              onclick="copyRegistrationId()"
+              class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-tealbrand text-xs font-bold text-navy flex items-center gap-1 transition"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              복사
+            </button>
+          </div>
+          <p id="success-summary-text" class="text-xs text-slate-600 mt-3"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="goToCheckWithLatest()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="search-check" class="w-4 h-4"></i>
+            접수 내역 바로 확인하기
+          </button>
+          <button
+            type="button"
+            onclick="resetApplicationForm()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-50 transition"
+          >
+            새 신청서 작성
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: 접수 확인 (Application Status Lookup)                          -->
+  <!-- ===================================================================== -->
+  <main id="view-check" class="view-section hidden py-8 sm:py-12 flex-1">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-tealbrand-soft text-tealbrand text-xs font-bold mb-2">APPLICATION STATUS</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">참가 신청 접수 확인</h1>
+        <p class="text-sm text-slate-600 mt-1.5">
+          신청 시 입력한 <strong>기관명 + 휴대전화 뒷 4자리</strong> 또는 <strong>접수번호</strong>로 진행 상태를 조회할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 조회 카드 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6">
+        <form id="lookup-form" onsubmit="handleLookupSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lookupOrg" class="block text-xs font-bold text-slate-600 mb-1.5">기관명</label>
+              <input
+                type="text"
+                id="lookupOrg"
+                placeholder="예) 대구광역시달구벌종합복지관"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand transition"
+              />
+            </div>
+            <div>
+              <label for="lookupPhoneLast4" class="block text-xs font-bold text-slate-600 mb-1.5">담당자 휴대전화 뒷 4자리</label>
+              <input
+                type="text"
+                id="lookupPhoneLast4"
+                maxlength="4"
+                placeholder="예) 4821"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand transition"
+              />
+            </div>
+          </div>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="shrink mx-3 text-xs font-semibold text-slate-400">또는 접수번호로 바로 조회</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="lookupRegId"
+              placeholder="접수번호 입력 (예: RF2027-001)"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-tealbrand transition"
+            />
+            <button
+              type="submit"
+              class="px-7 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition flex items-center justify-center gap-2 shrink-0"
+            >
+              <i data-lucide="search" class="w-4 h-4"></i>
+              접수 내역 조회
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 조회 결과 출력 영역 -->
+      <div id="lookup-result-area"></div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: 문의 게시판 (신청 문의 Q&A - 시안 스타일 반영)                   -->
+  <!-- ===================================================================== -->
+  <main id="view-qna" class="view-section hidden py-8 sm:py-12 flex-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- 상단 헤더 바 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">신청 문의 Q&amp;A</h1>
+          <p class="text-sm text-slate-500 mt-1">신청 관련 궁금한 점을 남겨 주세요. 담당자가 답변드립니다.</p>
+        </div>
+        <button
+          type="button"
+          id="qna-toggle-write-btn"
+          onclick="toggleQnaWriteForm()"
+          class="self-start sm:self-auto bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold px-5 py-2.5 rounded-xl shadow-sm text-sm transition active:scale-95 shrink-0"
+        >
+          질문하기
+        </button>
+      </div>
+
+      <!-- 관리자 로그인 상태 표시 스트립 -->
+      <div id="qna-admin-banner" class="hidden mb-5 rounded-2xl bg-navy text-white px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm border border-tealbrand/40">
+        <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm">
+          <i data-lucide="shield-check" class="w-4 h-4 text-teal-300 shrink-0 mt-0.5 sm:mt-0"></i>
+          <span><strong class="text-teal-300">관리자 모드 활성화됨:</strong> 모든 비공개 글을 비밀번호 없이 열람하고 공식 답변을 등록할 수 있습니다.</span>
+        </div>
+        <button
+          type="button"
+          onclick="switchView('admin')"
+          class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition shrink-0"
+        >
+          관리자 대시보드로
+        </button>
+      </div>
+
+      <!-- 인라인 질문 작성 카드 (기본 숨김, '질문하기' 클릭 시 노출) -->
+      <div id="qna-write-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 mb-6">
+        <form id="qna-write-form" onsubmit="handleQnaSubmit(event)" novalidate class="space-y-5">
+          <!-- 제목 -->
+          <div>
+            <label for="qnaTitle" class="block text-sm font-bold text-slate-800 mb-1.5">
+              제목 <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="qnaTitle"
+              required
+              maxlength="120"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D63FF] focus:border-[#1D63FF] transition"
+            />
+          </div>
+
+          <!-- 작성자 (선택) -->
+          <div>
+            <label for="qnaAuthor" class="block text-sm font-bold text-slate-800 mb-1.5">
+              작성자 <span class="text-xs font-normal text-slate-400">(선택, 기관명/닉네임)</span>
+            </label>
+            <input
+              type="text"
+              id="qnaAuthor"
+              maxlength="40"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D63FF] focus:border-[#1D63FF] transition"
+            />
+          </div>
+
+          <!-- 내용 -->
+          <div>
+            <label for="qnaContent" class="block text-sm font-bold text-slate-800 mb-1.5">
+              내용 <span class="text-rose-500">*</span>
+            </label>
+            <textarea
+              id="qnaContent"
+              rows="5"
+              required
+              maxlength="2000"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1D63FF] focus:border-[#1D63FF] transition resize-y"
+            ></textarea>
+          </div>
+
+          <!-- 공개 / 비공개 라디오 -->
+          <div>
+            <div class="flex items-center gap-5">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-800">
+                <input type="radio" name="qnaVisibility" value="public" checked class="w-4 h-4 accent-[#1D63FF]" />
+                <span>공개</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-800">
+                <input type="radio" name="qnaVisibility" value="secret" class="w-4 h-4 accent-[#1D63FF]" />
+                <span>🔒 비공개</span>
+              </label>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">비공개 글은 작성자(비밀번호)와 담당자만 볼 수 있습니다.</p>
+          </div>
+
+          <!-- 비밀번호 -->
+          <div>
+            <label for="qnaPassword" class="block text-sm font-bold text-slate-800 mb-1.5">
+              비밀번호 <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="password"
+              id="qnaPassword"
+              required
+              minlength="4"
+              maxlength="30"
+              placeholder="4자 이상 (글 확인 시 필요)"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D63FF] focus:border-[#1D63FF] transition"
+            />
+          </div>
+
+          <!-- 문의 등록 버튼 -->
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-xl bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold text-sm shadow-sm transition active:scale-[0.99]"
+          >
+            문의 등록
+          </button>
+        </form>
+      </div>
+
+      <!-- Q&A 목록 카드 -->
+      <div id="qna-list-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden divide-y divide-slate-100">
+        <!-- JS에서 게시글 목록 렌더링 -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: 관리자 대시보드 (Admin Dashboard)                               -->
+  <!-- ===================================================================== -->
+  <main id="view-admin" class="view-section hidden py-8 sm:py-12 flex-1">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- 비밀번호 잠금 화면 -->
+      <div id="admin-lock-screen" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-8 text-center mt-6">
+        <div class="w-14 h-14 rounded-2xl bg-navy text-white flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-xl font-extrabold text-navy mb-1">관리자 전용 대시보드</h1>
+        <p class="text-xs text-slate-500 mb-6">접수 현황 조회·심사 상태 관리 및 문의 답변을 위해 비밀번호를 입력해 주세요.</p>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <input
+            type="password"
+            id="adminPasscode"
+            placeholder="관리자 비밀번호 입력"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-tealbrand transition"
+          />
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition"
+          >
+            대시보드 입장
+          </button>
+        </form>
+      </div>
+
+      <!-- 로그인 후 관리자 본문 -->
+      <div id="admin-dashboard-content" class="hidden space-y-6">
+        <!-- 헤더 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-navy text-white text-xs font-bold mb-1.5">ADMIN DASHBOARD</span>
+            <h1 class="text-2xl font-extrabold text-navy">「새로고침」 신청기관 관리 및 심사 현황</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- 문의 답변하기 버튼 (미답변 실시간 카운트 배지 포함) -->
+            <button
+              type="button"
+              onclick="switchView('qna')"
+              class="px-4 py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2"
+            >
+              <i data-lucide="message-square-reply" class="w-4 h-4"></i>
+              <span>문의 답변하기</span>
+              <span id="admin-unanswered-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold">미답변 0건</span>
+            </button>
+            <button
+              type="button"
+              onclick="exportApplicantsCSV()"
+              class="px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5"
+            >
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              엑셀(CSV) 다운로드
+            </button>
+            <button
+              type="button"
+              onclick="logoutAdmin()"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              잠금
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI 요약 카드 4종 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">총 접수 기관 수</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="kpi-total" class="text-3xl font-extrabold text-navy">0</span>
+              <span class="text-sm font-semibold text-slate-500">개소</span>
+            </div>
+            <div id="kpi-selected-sub" class="text-xs text-tealbrand font-semibold mt-1">현재 최종 선정: 0개소 / 10개소</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">10개소 목표 대비 경쟁률</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="kpi-ratio" class="text-3xl font-extrabold text-tealbrand">0.0 : 1</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">모집 정원 10개 기관 기준</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">서류 적격 이상 기관</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="kpi-qualified" class="text-3xl font-extrabold text-emerald-600">0</span>
+              <span class="text-sm font-semibold text-slate-500">개소</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">서류적격·선정·예비 포함</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">전산 전담인력 미보유 비율</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="kpi-no-it" class="text-3xl font-extrabold text-amber-600">0%</span>
+            </div>
+            <div id="kpi-no-it-sub" class="text-xs text-slate-500 mt-1">지원 시급성 파악 지표</div>
+          </div>
+        </div>
+
+        <!-- 시설유형별 분포 및 40%(4개소) 상한 모니터링 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-extrabold text-navy">시설유형별 접수·선정 분포 (균형 안배 모니터링)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">특정 시설유형이 최종 <strong>선정 기관 4개소(40%)</strong>를 초과할 경우 경고 배지가 표시됩니다.</p>
+            </div>
+            <div id="type-cap-alert" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+              <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+              유형별 40%(4개소) 상한 초과 감지!
+            </div>
+          </div>
+          <div id="facility-distribution-bars" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3"></div>
+        </div>
+
+        <!-- 검색·필터 및 신청자 테이블 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="text"
+                id="adminSearchInput"
+                oninput="renderAdminTable()"
+                placeholder="기관명, 실무자명, 접수번호 검색..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand"
+              />
+            </div>
+            <select
+              id="adminFilterType"
+              onchange="renderAdminTable()"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand"
+            >
+              <option value="">전체 시설유형</option>
+              <option value="장애인복지관">장애인복지관</option>
+              <option value="종합사회복지관">종합사회복지관</option>
+              <option value="노인복지관">노인복지관</option>
+              <option value="장애인거주/주간이용시설">장애인거주/주간이용시설</option>
+              <option value="노인복지시설">노인복지시설</option>
+              <option value="가족센터/시니어클럽">가족센터/시니어클럽</option>
+              <option value="기타 사회복지시설">기타 사회복지시설</option>
+            </select>
+            <select
+              id="adminFilterStatus"
+              onchange="renderAdminTable()"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand"
+            >
+              <option value="">전체 심사상태</option>
+              <option value="접수완료">접수완료</option>
+              <option value="서류적격">서류적격</option>
+              <option value="선정">선정</option>
+              <option value="예비">예비</option>
+              <option value="미선정">미선정</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
+                  <th class="py-3.5 px-4">접수번호</th>
+                  <th class="py-3.5 px-4">기관명 / 구·군</th>
+                  <th class="py-3.5 px-4">시설유형</th>
+                  <th class="py-3.5 px-4">실무자 / 연락처</th>
+                  <th class="py-3.5 px-4 text-center">전산인력</th>
+                  <th class="py-3.5 px-4">심사상태 변경</th>
+                  <th class="py-3.5 px-4 text-center">상세</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: 기관장 참여 동의서 양식 보기 및 인쇄 모달                        -->
+  <!-- ===================================================================== -->
+  <div id="consent-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="no-print px-5 sm:px-6 py-4 bg-navy text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-teal-300 shrink-0"></i>
+          <h3 class="font-bold text-sm sm:text-base">기관장 사업 참여 및 시스템 전환 동의서 양식</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="downloadConsentDocx()"
+            class="px-3 py-1.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white text-xs font-bold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            한글 호환 다운로드 (.docx)
+          </button>
+          <button
+            type="button"
+            onclick="downloadConsentDoc()"
+            class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+            구버전 한글/워드용 (.doc)
+          </button>
+          <button
+            type="button"
+            onclick="printConsentForm()"
+            class="px-3 py-1.5 rounded-xl bg-white text-navy hover:bg-teal-50 text-xs font-bold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-tealbrand"></i>
+            A4 인쇄 / PDF 저장
+          </button>
+          <button
+            type="button"
+            onclick="closeConsentModal()"
+            class="p-1.5 rounded-xl hover:bg-white/15 text-slate-200 transition"
+            aria-label="닫기"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 브라우저/iframe 다운로드 차단 대비 직접 클릭 폴백 안내 영역 -->
+      <div id="consent-fallback-area" class="no-print hidden px-5 sm:px-6 py-3 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900">
+        <div class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+          <span>자동 다운로드가 시작되지 않았다면 우측 버튼을 직접 클릭해 저장해 주세요.</span>
+        </div>
+        <a
+          id="consent-fallback-link"
+          href="#"
+          download=""
+          class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition inline-flex items-center gap-1.5"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span id="consent-fallback-filename">파일 직접 저장</span>
+        </a>
+      </div>
+
+      <!-- 인쇄 대상 공식 문서 영역 -->
+      <div class="overflow-y-auto p-5 sm:p-8 bg-slate-100 flex-1">
+        <div id="consent-print-area" class="bg-white border border-slate-300 rounded-xl p-7 sm:p-10 text-slate-900 shadow-sm max-w-2xl mx-auto">
+          <div class="text-center border-b-2 border-slate-900 pb-4 mb-6">
+            <p class="text-xs text-slate-500 mb-1">2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」</p>
+            <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight">기관장 사업 참여 및 시스템 전환 동의서</h4>
+          </div>
+
+          <table class="w-full sm:table-fixed border-collapse border border-slate-400 text-sm mb-6">
+            <colgroup>
+              <col class="w-[18%]" />
+              <col class="w-[38%]" />
+              <col class="w-[14%]" />
+              <col class="w-[30%]" />
+            </colgroup>
+            <tbody>
+              <tr>
+                <th class="border border-slate-400 bg-slate-50 px-2.5 py-2.5 text-center font-bold whitespace-nowrap">기 관 명</th>
+                <td id="consent-val-org" colspan="3" class="border border-slate-400 px-3 py-2.5 text-slate-400">(기재)</td>
+              </tr>
+              <tr>
+                <th class="border border-slate-400 bg-slate-50 px-2.5 py-2.5 text-center font-bold whitespace-nowrap">소 재 지</th>
+                <td id="consent-val-addr" colspan="3" class="border border-slate-400 px-3 py-2.5 text-slate-400">대구광역시</td>
+              </tr>
+              <tr>
+                <th class="border border-slate-400 bg-slate-50 px-2.5 py-2.5 text-center font-bold whitespace-nowrap">참여 실무자</th>
+                <td id="consent-val-worker" class="border border-slate-400 px-3 py-2.5 text-slate-400">성명: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (직위: &nbsp;&nbsp;&nbsp;&nbsp;)</td>
+                <th class="border border-slate-400 bg-slate-50 px-2.5 py-2.5 text-center font-bold whitespace-nowrap">연 락 처</th>
+                <td id="consent-val-phone" class="border border-slate-400 px-3 py-2.5 text-slate-400">010-</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="text-sm leading-relaxed mb-4">
+            본 기관은 대구광역시달구벌종합복지관이 주관하는 <strong>「2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 ‘새로고침’」</strong>에 참여하고자 하며, 아래 사항에 적극 동의하고 협조할 것을 확약합니다.
+          </p>
+
+          <ol class="text-sm space-y-2.5 list-decimal list-outside pl-5 leading-relaxed mb-7">
+            <li><strong>참여 실무자 교육 참석 보장:</strong> 집합실습교육 8회(기본 2027.1.14.~2.4. 매주 목 / 심화 2.11.~3.4. 매주 목, 단 2월 마지막 주 2.24.(수) 진행, 10:00~17:00) 및 정기 네트워크 간담회(연 5회) 참석을 위한 출장·공가를 적극 보장합니다.</li>
+            <li><strong>기관 내 스마트워크 시스템 전환 협조:</strong> 구글 워크스페이스 등 클라우드 협업 환경 도입, 기관 서식 템플릿화, AI 기반 업무자동화 도구 적용을 위한 기관 차원의 환경 조성 및 상·하반기 기관 방문 컨설팅(2회) 진행에 협조합니다.</li>
+            <li><strong>성과 평가 및 지역사회 확산 협조:</strong> 사전(1월)·사후(10월) 디지털 역량 및 행정업무 효율성 설문조사에 성실히 응답하며, 11~12월 성과공유회 및 실천 사례집(E-Book) 발간을 위한 변화 사례(Before-After) 공유에 동의합니다.</li>
+          </ol>
+
+          <div class="text-center text-sm mb-8">
+            <p class="font-semibold">2026년 &nbsp;&nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp;&nbsp; 일</p>
+          </div>
+
+          <div class="flex flex-col items-end gap-2 text-sm mb-8 pr-2">
+            <p id="consent-val-sign-org">기 관 명 : _____________________________</p>
+            <p class="font-bold">기 관 장 : _____________________ &nbsp;(직인)</p>
+          </div>
+
+          <div class="text-left font-extrabold text-base border-t border-slate-300 pt-4">
+            대구광역시달구벌종합복지관장 귀하
+          </div>
+        </div>
+      </div>
+
+      <!-- 모달 하단 액션 바 -->
+      <div class="no-print px-5 sm:px-6 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="downloadConsentDocx()"
+            class="px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            한글 호환 다운로드 (.docx)
+          </button>
+          <button
+            type="button"
+            onclick="downloadConsentDoc()"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="file-down" class="w-4 h-4 text-slate-500"></i>
+            구버전 한글/워드용 (.doc)
+          </button>
+          <button
+            type="button"
+            onclick="printConsentForm()"
+            class="px-3.5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            A4 인쇄 / PDF 저장
+          </button>
+        </div>
+        <button
+          type="button"
+          onclick="closeConsentModal()"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+        >
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: 관리자 신청서 상세 보기 모달                                   -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <div>
+          <span id="detail-reg-id" class="text-xs font-bold text-teal-300"></span>
+          <h3 id="detail-org-name" class="font-extrabold text-lg leading-tight"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          class="p-2 rounded-xl hover:bg-white/15 text-slate-200 transition"
+          aria-label="닫기"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="overflow-y-auto p-6 space-y-5 text-sm"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">심사상태:</span>
+          <select id="detail-status-select" onchange="updateStatusFromDetailModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+            <option value="접수완료">접수완료</option>
+            <option value="서류적격">서류적격</option>
+            <option value="선정">선정</option>
+            <option value="예비">예비</option>
+            <option value="미선정">미선정</option>
+          </select>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-navy text-white font-bold text-xs hover:bg-navy-light transition">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: Q&A 비공개 글 비밀번호 확인 모달                               -->
+  <!-- ===================================================================== -->
+  <div id="qna-password-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 sm:p-7 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1D63FF] flex items-center justify-center mx-auto mb-3.5">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">비공개 글 확인</h3>
+      <p class="text-xs text-slate-500 mb-5">작성 시 설정한 비밀번호를 입력해 주세요.</p>
+
+      <form onsubmit="handleQnaPasswordUnlock(event)" class="space-y-3">
+        <input
+          type="password"
+          id="qnaUnlockInput"
+          placeholder="비밀번호 입력"
+          required
+          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#1D63FF] focus:border-[#1D63FF] transition"
+        />
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="closeQnaPasswordModal()"
+            class="py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold text-sm transition"
+          >
+            확인
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: Q&A 게시글 상세 보기 · 댓글 및 관리자 공식 답변 모달            -->
+  <!-- ===================================================================== -->
+  <div id="qna-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="px-6 py-4 bg-white border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="qna-detail-status-badge"></span>
+          <span id="qna-detail-secret-badge"></span>
+        </div>
+        <button
+          type="button"
+          onclick="closeQnaDetailModal()"
+          class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition shrink-0"
+          aria-label="닫기"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 본문 및 댓글 스크롤 영역 -->
+      <div id="qna-detail-body" class="overflow-y-auto p-6 space-y-6 flex-1">
+        <!-- JS에서 상세 내용, 댓글 스레드, 댓글/공식 답변 폼 및 삭제 패널 렌더링 -->
+      </div>
+
+      <!-- 모달 하단 -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+        <button
+          type="button"
+          onclick="closeQnaDetailModal()"
+          class="px-5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-xs sm:text-sm transition"
+        >
+          목록으로
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 커스텀 토스트 메시지 박스 (alert/confirm/prompt 절대 미사용)             -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none max-w-sm w-[calc(100%-2rem)]"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript 로직                                                        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. 상수 및 초기 데이터 설정
+     * =====================================================================
+     */
+    const STORAGE_KEY = 'refresh_2027_daegu_applicants_v2';
+    const QNA_STORAGE_KEY = 'refresh_2027_daegu_qna_v2';
+    const ADMIN_PASSCODE = '0223';
+
+    /**
+     * 실제 제작된 .hwp 동의서 파일 경로 또는 구글 드라이브 직접 다운로드 URL을 입력하면
+     * 다운로드 버튼 클릭 시 해당 .hwp 파일을 바로 내려받습니다.
+     * 비어 있을 경우 순수 JS로 한컴오피스 한글/MS워드 호환 .docx 파일을 자동 생성해 내려받습니다.
+     */
+    const CONSENT_HWP_URL = '';
+    const CONSENT_HWP_FILENAME = '2027_새로고침_기관장_참여동의서.hwp';
+
+    const FACILITY_TYPES = [
+      '장애인복지관',
+      '종합사회복지관',
+      '노인복지관',
+      '장애인거주/주간이용시설',
+      '노인복지시설',
+      '가족센터/시니어클럽',
+      '기타 사회복지시설',
+    ];
+
+    /**
+     * 실제 운영 시 Google Apps Script 웹앱 배포 URL을 입력하면
+     * 제출과 동시에 구글 스프레드시트 저장 및 구글 드라이브 파일 업로드가 연동됩니다.
+     */
+    const GAS_ENDPOINT_URL = '';
+
+    const DEFAULT_SAMPLE_APPLICANTS = [];
+
+    const DEFAULT_SAMPLE_QNA = [];
+
+    let currentView = 'poster';
+    let isAdminUnlocked = false;
+    let selectedConsentFileMeta = null;
+    let latestSubmittedApp = null;
+    let currentDetailAppId = null;
+
+    // Q&A 상태 변수
+    let isQnaWriteOpen = false;
+    let pendingUnlockQnaId = null;
+    let currentOpenQnaId = null;
+    let isAdminConfirmingQnaDelete = false;
+    let isUserQnaDeleteOpen = false;
+
+    /**
+     * =====================================================================
+     * 6. 기관장 참여 동의서 실시간 동기화 · 다운로드(.hwp/.docx/.doc) · A4 인쇄
+     * =====================================================================
+     */
+    let activeConsentFallbackUrl = null;
+
+    function getConsentFormData() {
+      const orgName = (document.getElementById('orgName')?.value || '').trim();
+      const district = (document.getElementById('district')?.value || '').trim();
+      const applicantName = (document.getElementById('applicantName')?.value || '').trim();
+      const applicantRole = (document.getElementById('applicantRole')?.value || '').trim();
+      const applicantPhone = (document.getElementById('applicantPhone')?.value || '').trim();
+
+      const orgDisplay = orgName || '(기재)';
+      const addrDisplay = district ? `대구광역시 ${district}` : '대구광역시';
+      let workerDisplay = '성명:        (직위:     )';
+      if (applicantName || applicantRole) {
+        workerDisplay = `성명: ${applicantName || '      '} (직위: ${applicantRole || '    '})`;
+      }
+      const phoneDisplay = applicantPhone || '010-';
+      const signOrgDisplay = orgName
+        ? `기 관 명 : ${orgName}`
+        : '기 관 명 : _____________________________';
+
+      return {
+        hasOrg: Boolean(orgName),
+        hasAddr: Boolean(district),
+        hasWorker: Boolean(applicantName || applicantRole),
+        hasPhone: Boolean(applicantPhone),
+        orgDisplay,
+        addrDisplay,
+        workerDisplay,
+        phoneDisplay,
+        signOrgDisplay,
+      };
+    }
+
+    function syncConsentDocument() {
+      const data = getConsentFormData();
+      const orgEl = document.getElementById('consent-val-org');
+      const addrEl = document.getElementById('consent-val-addr');
+      const workerEl = document.getElementById('consent-val-worker');
+      const phoneEl = document.getElementById('consent-val-phone');
+      const signOrgEl = document.getElementById('consent-val-sign-org');
+
+      if (orgEl) {
+        orgEl.textContent = data.orgDisplay;
+        orgEl.className = `border border-slate-400 px-3 py-2.5 ${data.hasOrg ? 'text-slate-900 font-semibold' : 'text-slate-400'}`;
+      }
+      if (addrEl) {
+        addrEl.textContent = data.addrDisplay;
+        addrEl.className = `border border-slate-400 px-3 py-2.5 ${data.hasAddr ? 'text-slate-900 font-medium' : 'text-slate-400'}`;
+      }
+      if (workerEl) {
+        workerEl.textContent = data.workerDisplay;
+        workerEl.className = `border border-slate-400 px-3 py-2.5 ${data.hasWorker ? 'text-slate-900 font-medium' : 'text-slate-400'}`;
+      }
+      if (phoneEl) {
+        phoneEl.textContent = data.phoneDisplay;
+        phoneEl.className = `border border-slate-400 px-3 py-2.5 ${data.hasPhone ? 'text-slate-900 font-medium' : 'text-slate-400'}`;
+      }
+      if (signOrgEl) {
+        signOrgEl.textContent = data.signOrgDisplay;
+      }
+    }
+
+    function openConsentModal() {
+      syncConsentDocument();
+      document.getElementById('consent-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      safeCreateIcons();
+    }
+
+    function closeConsentModal() {
+      document.getElementById('consent-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function updateConsentFallbackLink(blob, filename) {
+      const area = document.getElementById('consent-fallback-area');
+      const link = document.getElementById('consent-fallback-link');
+      const label = document.getElementById('consent-fallback-filename');
+      if (!area || !link) return;
+
+      if (activeConsentFallbackUrl) {
+        URL.revokeObjectURL(activeConsentFallbackUrl);
+      }
+      activeConsentFallbackUrl = URL.createObjectURL(blob);
+      link.href = activeConsentFallbackUrl;
+      link.download = filename;
+      if (label) label.textContent = `${filename} 직접 저장`;
+      area.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      updateConsentFallbackLink(blob, filename);
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      // 크롬·엣지·사파리 다운로드 취소 방지를 위해 충분히 지연 후 해제
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 10000);
+    }
+
+    // XML 이스케이프 유틸리티 (OOXML DOCX 생성용)
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    // 순수 JS CRC32 계산기
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function computeCrc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    // 순수 JS ZIP STORE (무압축 정식 ZIP) 아카이브 빌더
+    function buildZipStoreUint8Array(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach((file) => {
+        const nameBytes = encoder.encode(file.name);
+        const contentBytes = typeof file.content === 'string' ? encoder.encode(file.content) : file.content;
+        const crc = computeCrc32(contentBytes);
+        const size = contentBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true); // Local file header signature
+        lv.setUint16(4, 20, true);         // Version needed
+        lv.setUint16(6, 0x0800, true);     // UTF-8 flag
+        lv.setUint16(8, 0, true);          // Compression: STORE
+        lv.setUint16(10, 0, true);         // Mod time
+        lv.setUint16(12, 0x5421, true);    // Mod date
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, contentBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true); // Central directory signature
+        cv.setUint16(4, 20, true);         // Version made by
+        cv.setUint16(6, 20, true);         // Version needed
+        cv.setUint16(8, 0x0800, true);     // UTF-8 flag
+        cv.setUint16(10, 0, true);         // Compression: STORE
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + contentBytes.length;
+      });
+
+      const centralSize = centralParts.reduce((acc, part) => acc + part.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLength = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalLength);
+      let pos = 0;
+      localParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      centralParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function downloadConsentDocx() {
+      // 실제 .hwp 파일 URL이 설정되어 있으면 즉시 .hwp 다운로드 실행
+      if (CONSENT_HWP_URL) {
+        const a = document.createElement('a');
+        a.href = CONSENT_HWP_URL;
+        a.download = CONSENT_HWP_FILENAME;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`${CONSENT_HWP_FILENAME} 다운로드를 시작했습니다.`, 'success');
+        return;
+      }
+
+      try {
+        syncConsentDocument();
+        const data = getConsentFormData();
+
+        // A4 본문 폭(약 9360 dxa) 기준 18% / 38% / 14% / 30% 열 비율
+        const w1 = 1685; // 18%
+        const w2 = 3557; // 38%
+        const w3 = 1310; // 14%
+        const w4 = 2808; // 30%
+        const wMerged = w2 + w3 + w4; // 7675 (우측 3칸 병합)
+
+        const rPr = (sizeHalfPt, bold = false, color = '111827') =>
+          `<w:rPr><w:rFonts w:ascii="맑은 고딕" w:hAnsi="맑은 고딕" w:eastAsia="맑은 고딕" w:cs="맑은 고딕"/>${bold ? '<w:b/>' : ''}<w:color w:val="${color}"/><w:sz w:val="${sizeHalfPt}"/><w:szCs w:val="${sizeHalfPt}"/></w:rPr>`;
+
+        const makeCell = (text, width, { isHeader = false, span = 1, align = 'left', color = '111827' } = {}) => `
+          <w:tc>
+            <w:tcPr>
+              <w:tcW w:w="${width}" w:type="dxa"/>
+              ${span > 1 ? `<w:gridSpan w:val="${span}"/>` : ''}
+              ${isHeader ? '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>' : ''}
+              <w:vAlign w:val="center"/>
+              <w:tcMar>
+                <w:top w:w="110" w:type="dxa"/>
+                <w:bottom w:w="110" w:type="dxa"/>
+                <w:left w:w="140" w:type="dxa"/>
+                <w:right w:w="140" w:type="dxa"/>
+              </w:tcMar>
+            </w:tcPr>
+            <w:p>
+              <w:pPr><w:jc w:val="${align}"/><w:spacing w:before="0" w:after="0" w:line="260" w:lineRule="auto"/></w:pPr>
+              <w:r>${rPr(20, isHeader, color)}<w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r>
+            </w:p>
+          </w:tc>`;
+
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p>
+      <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="60"/></w:pPr>
+      <w:r>${rPr(18, false, '64748B')}<w:t>2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:jc w:val="center"/>
+        <w:pBdr><w:bottom w:val="single" w:sz="12" w:space="8" w:color="0F172A"/></w:pBdr>
+        <w:spacing w:before="0" w:after="260"/>
+      </w:pPr>
+      <w:r>${rPr(34, true, '0F172A')}<w:t>기관장 사업 참여 및 시스템 전환 동의서</w:t></w:r>
+    </w:p>
+
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:w="9360" w:type="dxa"/>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+          <w:left w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+          <w:bottom w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+          <w:right w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+          <w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>
+          <w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>
+        </w:tblBorders>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="${w1}"/>
+        <w:gridCol w:w="${w2}"/>
+        <w:gridCol w:w="${w3}"/>
+        <w:gridCol w:w="${w4}"/>
+      </w:tblGrid>
+      <w:tr>
+        ${makeCell('기 관 명', w1, { isHeader: true, align: 'center' })}
+        ${makeCell(data.orgDisplay, wMerged, { span: 3, color: data.hasOrg ? '111827' : '94A3B8' })}
+      </w:tr>
+      <w:tr>
+        ${makeCell('소 재 지', w1, { isHeader: true, align: 'center' })}
+        ${makeCell(data.addrDisplay, wMerged, { span: 3, color: data.hasAddr ? '111827' : '94A3B8' })}
+      </w:tr>
+      <w:tr>
+        ${makeCell('참여 실무자', w1, { isHeader: true, align: 'center' })}
+        ${makeCell(data.workerDisplay, w2, { color: data.hasWorker ? '111827' : '94A3B8' })}
+        ${makeCell('연 락 처', w3, { isHeader: true, align: 'center' })}
+        ${makeCell(data.phoneDisplay, w4, { color: data.hasPhone ? '111827' : '94A3B8' })}
+      </w:tr>
+    </w:tbl>
+
+    <w:p>
+      <w:pPr><w:spacing w:before="280" w:after="160" w:line="320" w:lineRule="auto"/></w:pPr>
+      <w:r>${rPr(21, false)}<w:t xml:space="preserve">본 기관은 대구광역시달구벌종합복지관이 주관하는 </w:t></w:r>
+      <w:r>${rPr(21, true)}<w:t>「2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 ‘새로고침’」</w:t></w:r>
+      <w:r>${rPr(21, false)}<w:t xml:space="preserve">에 참여하고자 하며, 아래 사항에 적극 동의하고 협조할 것을 확약합니다.</w:t></w:r>
+    </w:p>
+
+    <w:p>
+      <w:pPr><w:ind w:left="260" w:hanging="260"/><w:spacing w:before="60" w:after="120" w:line="310" w:lineRule="auto"/></w:pPr>
+      <w:r>${rPr(20, true)}<w:t>1. 참여 실무자 교육 참석 보장: </w:t></w:r>
+      <w:r>${rPr(20, false)}<w:t>집합실습교육 8회(기본 2027.1.14.~2.4. 매주 목 / 심화 2.11.~3.4. 매주 목, 단 2월 마지막 주 2.24.(수) 진행, 10:00~17:00) 및 정기 네트워크 간담회(연 5회) 참석을 위한 출장·공가를 적극 보장합니다.</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:pPr><w:ind w:left="260" w:hanging="260"/><w:spacing w:before="60" w:after="120" w:line="310" w:lineRule="auto"/></w:pPr>
+      <w:r>${rPr(20, true)}<w:t>2. 기관 내 스마트워크 시스템 전환 협조: </w:t></w:r>
+      <w:r>${rPr(20, false)}<w:t>구글 워크스페이스 등 클라우드 협업 환경 도입, 기관 서식 템플릿화, AI 기반 업무자동화 도구 적용을 위한 기관 차원의 환경 조성 및 상·하반기 기관 방문 컨설팅(2회) 진행에 협조합니다.</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:pPr><w:ind w:left="260" w:hanging="260"/><w:spacing w:before="60" w:after="320" w:line="310" w:lineRule="auto"/></w:pPr>
+      <w:r>${rPr(20, true)}<w:t>3. 성과 평가 및 지역사회 확산 협조: </w:t></w:r>
+      <w:r>${rPr(20, false)}<w:t>사전(1월)·사후(10월) 디지털 역량 및 행정업무 효율성 설문조사에 성실히 응답하며, 11~12월 성과공유회 및 실천 사례집(E-Book) 발간을 위한 변화 사례(Before-After) 공유에 동의합니다.</w:t></w:r>
+    </w:p>
+
+    <w:p>
+      <w:pPr><w:jc w:val="center"/><w:spacing w:before="140" w:after="300"/></w:pPr>
+      <w:r>${rPr(22, true)}<w:t xml:space="preserve">2026년      월      일</w:t></w:r>
+    </w:p>
+
+    <w:p>
+      <w:pPr><w:jc w:val="right"/><w:spacing w:before="0" w:after="120"/></w:pPr>
+      <w:r>${rPr(22, false)}<w:t xml:space="preserve">${escapeXml(data.signOrgDisplay)}</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:pPr><w:jc w:val="right"/><w:spacing w:before="0" w:after="360"/></w:pPr>
+      <w:r>${rPr(22, true)}<w:t xml:space="preserve">기 관 장 : _____________________  (직인)</w:t></w:r>
+    </w:p>
+
+    <w:p>
+      <w:pPr>
+        <w:pBdr><w:top w:val="single" w:sz="6" w:space="10" w:color="CBD5E1"/></w:pBdr>
+        <w:spacing w:before="100" w:after="0"/>
+      </w:pPr>
+      <w:r>${rPr(26, true, '0F172A')}<w:t>대구광역시달구벌종합복지관장 귀하</w:t></w:r>
+    </w:p>
+
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+        const zipBytes = buildZipStoreUint8Array([
+          { name: '[Content_Types].xml', content: contentTypesXml },
+          { name: '_rels/.rels', content: rootRelsXml },
+          { name: 'word/document.xml', content: documentXml },
+        ]);
+
+        const blob = new Blob([zipBytes], {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        });
+        const filename = '2027_새로고침_기관장_참여동의서(한글호환).docx';
+        triggerBlobDownload(blob, filename);
+        showToast('한글(HWP)·워드 호환 동의서(.docx) 다운로드를 시작했습니다.', 'success');
+      } catch (err) {
+        console.error('DOCX 생성 오류:', err);
+        showToast('파일 생성 중 오류가 발생했습니다. 구버전(.doc) 다운로드 또는 A4 인쇄를 이용해 주세요.', 'error');
+      }
+    }
+
+    function downloadConsentDoc() {
+      try {
+        syncConsentDocument();
+        const data = getConsentFormData();
+        const docHtml = `\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8" />
+<title>기관장 사업 참여 및 시스템 전환 동의서</title>
+<style>
+  @page { size: A4 portrait; margin: 16mm 15mm; }
+  body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #111827; line-height: 1.65; }
+  .header { text-align: center; border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 20px; }
+  .sub { font-size: 10pt; color: #64748B; margin: 0 0 4px 0; }
+  .title { font-size: 17pt; font-weight: bold; margin: 0; color: #0F172A; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; font-size: 10.5pt; }
+  th, td { border: 1px solid #64748B; padding: 8px 10px; }
+  th { background: #F1F5F9; text-align: center; font-weight: bold; }
+  p, li { font-size: 10.5pt; }
+  ol { padding-left: 20px; margin-bottom: 28px; }
+  li { margin-bottom: 8px; }
+  .date { text-align: center; font-weight: bold; margin: 24px 0; font-size: 11pt; }
+  .sign { text-align: right; margin-bottom: 28px; font-size: 11pt; }
+  .footer { border-top: 1px solid #CBD5E1; padding-top: 14px; font-size: 13pt; font-weight: bold; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <p class="sub">2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」</p>
+    <p class="title">기관장 사업 참여 및 시스템 전환 동의서</p>
+  </div>
+  <table>
+    <colgroup>
+      <col style="width:18%" />
+      <col style="width:38%" />
+      <col style="width:14%" />
+      <col style="width:30%" />
+    </colgroup>
+    <tr>
+      <th>기 관 명</th>
+      <td colspan="3">${escapeHtml(data.orgDisplay)}</td>
+    </tr>
+    <tr>
+      <th>소 재 지</th>
+      <td colspan="3">${escapeHtml(data.addrDisplay)}</td>
+    </tr>
+    <tr>
+      <th>참여 실무자</th>
+      <td>${escapeHtml(data.workerDisplay)}</td>
+      <th>연 락 처</th>
+      <td>${escapeHtml(data.phoneDisplay)}</td>
+    </tr>
+  </table>
+  <p>본 기관은 대구광역시달구벌종합복지관이 주관하는 <strong>「2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 ‘새로고침’」</strong>에 참여하고자 하며, 아래 사항에 적극 동의하고 협조할 것을 확약합니다.</p>
+  <ol>
+    <li><strong>참여 실무자 교육 참석 보장:</strong> 집합실습교육 8회(기본 2027.1.14.~2.4. 매주 목 / 심화 2.11.~3.4. 매주 목, 단 2월 마지막 주 2.24.(수) 진행, 10:00~17:00) 및 정기 네트워크 간담회(연 5회) 참석을 위한 출장·공가를 적극 보장합니다.</li>
+    <li><strong>기관 내 스마트워크 시스템 전환 협조:</strong> 구글 워크스페이스 등 클라우드 협업 환경 도입, 기관 서식 템플릿화, AI 기반 업무자동화 도구 적용을 위한 기관 차원의 환경 조성 및 상·하반기 기관 방문 컨설팅(2회) 진행에 협조합니다.</li>
+    <li><strong>성과 평가 및 지역사회 확산 협조:</strong> 사전(1월)·사후(10월) 디지털 역량 및 행정업무 효율성 설문조사에 성실히 응답하며, 11~12월 성과공유회 및 실천 사례집(E-Book) 발간을 위한 변화 사례(Before-After) 공유에 동의합니다.</li>
+  </ol>
+  <div class="date">2026년 &nbsp;&nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp;&nbsp; 일</div>
+  <div class="sign">
+    <p>${escapeHtml(data.signOrgDisplay)}</p>
+    <p><strong>기 관 장 : _____________________ &nbsp;(직인)</strong></p>
+  </div>
+  <div class="footer">대구광역시달구벌종합복지관장 귀하</div>
+</body>
+</html>`;
+
+        const blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' });
+        triggerBlobDownload(blob, '2027_새로고침_기관장_참여동의서.doc');
+        showToast('구버전 한글/워드용 동의서(.doc) 다운로드를 시작했습니다.', 'success');
+      } catch (err) {
+        console.error('DOC 생성 오류:', err);
+        showToast('파일 생성 중 오류가 발생했습니다.', 'error');
+      }
+    }
+
+    function printConsentForm() {
+      syncConsentDocument();
+      const data = getConsentFormData();
+
+      // 구글 사이트/iframe 인쇄 잘림 방지를 위해 먼저 A4 전용 새 창 인쇄 시도
+      const printWin = window.open('', '_blank', 'width=900,height=1100');
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(`<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>2027 새로고침 기관장 사업 참여 및 시스템 전환 동의서</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', sans-serif;
+      color: #0F172A;
+      margin: 0;
+      padding: 12mm 10mm;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .doc-wrap { max-width: 720px; margin: 0 auto; }
+    .header { text-align: center; border-bottom: 2px solid #0F172A; padding-bottom: 14px; margin-bottom: 22px; }
+    .sub { font-size: 12px; color: #64748B; margin: 0 0 4px 0; }
+    .title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 22px; font-size: 13.5px; }
+    th, td { border: 1px solid #64748B; padding: 9px 11px; }
+    th { background: #F8FAFC; text-align: center; font-weight: 700; white-space: nowrap; }
+    .muted { color: #94A3B8; }
+    p, li { font-size: 13.5px; }
+    ol { padding-left: 20px; margin: 14px 0 30px 0; }
+    li { margin-bottom: 10px; }
+    .date { text-align: center; font-weight: 700; margin: 28px 0; font-size: 14px; }
+    .sign { text-align: right; margin-bottom: 34px; padding-right: 8px; font-size: 14px; }
+    .sign p { margin: 6px 0; }
+    .footer { border-top: 1px solid #CBD5E1; padding-top: 16px; font-size: 16px; font-weight: 800; }
+    @media print {
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-wrap">
+    <div class="header">
+      <p class="sub">2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 「새로고침」</p>
+      <h1 class="title">기관장 사업 참여 및 시스템 전환 동의서</h1>
+    </div>
+    <table>
+      <colgroup>
+        <col style="width:18%" />
+        <col style="width:38%" />
+        <col style="width:14%" />
+        <col style="width:30%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th>기 관 명</th>
+          <td colspan="3" class="${data.hasOrg ? '' : 'muted'}">${escapeHtml(data.orgDisplay)}</td>
+        </tr>
+        <tr>
+          <th>소 재 지</th>
+          <td colspan="3" class="${data.hasAddr ? '' : 'muted'}">${escapeHtml(data.addrDisplay)}</td>
+        </tr>
+        <tr>
+          <th>참여 실무자</th>
+          <td class="${data.hasWorker ? '' : 'muted'}">${escapeHtml(data.workerDisplay)}</td>
+          <th>연 락 처</th>
+          <td class="${data.hasPhone ? '' : 'muted'}">${escapeHtml(data.phoneDisplay)}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>본 기관은 대구광역시달구벌종합복지관이 주관하는 <strong>「2027 대구지역 사회복지기관 AI·업무자동화 스마트워크 지원사업 ‘새로고침’」</strong>에 참여하고자 하며, 아래 사항에 적극 동의하고 협조할 것을 확약합니다.</p>
+    <ol>
+      <li><strong>참여 실무자 교육 참석 보장:</strong> 집합실습교육 8회(기본 2027.1.14.~2.4. 매주 목 / 심화 2.11.~3.4. 매주 목, 단 2월 마지막 주 2.24.(수) 진행, 10:00~17:00) 및 정기 네트워크 간담회(연 5회) 참석을 위한 출장·공가를 적극 보장합니다.</li>
+      <li><strong>기관 내 스마트워크 시스템 전환 협조:</strong> 구글 워크스페이스 등 클라우드 협업 환경 도입, 기관 서식 템플릿화, AI 기반 업무자동화 도구 적용을 위한 기관 차원의 환경 조성 및 상·하반기 기관 방문 컨설팅(2회) 진행에 협조합니다.</li>
+      <li><strong>성과 평가 및 지역사회 확산 협조:</strong> 사전(1월)·사후(10월) 디지털 역량 및 행정업무 효율성 설문조사에 성실히 응답하며, 11~12월 성과공유회 및 실천 사례집(E-Book) 발간을 위한 변화 사례(Before-After) 공유에 동의합니다.</li>
+    </ol>
+    <div class="date">2026년 &nbsp;&nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp;&nbsp; 일</div>
+    <div class="sign">
+      <p>${escapeHtml(data.signOrgDisplay)}</p>
+      <p><strong>기 관 장 : _____________________ &nbsp;(직인)</strong></p>
+    </div>
+    <div class="footer">대구광역시달구벌종합복지관장 귀하</div>
+  </div>
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.focus();
+        window.print();
+      }, 250);
+    };
+  <\/script>
+</body>
+</html>`);
+        printWin.document.close();
+        return;
+      }
+
+      // 팝업이 차단된 경우 현재 화면 모달 + @media print로 안전 폴백
+      openConsentModal();
+      setTimeout(() => {
+        window.print();
+      }, 200);
+    }
+
+    /**
+     * =====================================================================
+     * 2. 공통 유틸리티 및 스토리지 헬퍼
+     * =====================================================================
+     */
+    function safeCreateIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn('Lucide 아이콘 렌더링 건너뜀:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatNowTimestamp() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    function formatTodayDate() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+
+    function loadApplicants() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_APPLICANTS));
+          return [];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_APPLICANTS));
+          return [];
+        }
+        return parsed;
+      } catch (err) {
+        console.error('로컬스토리지 로드 실패:', err);
+        return [];
+      }
+    }
+
+    function saveApplicants(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.error('로컬스토리지 저장 실패:', err);
+        showToast('브라우저 저장 공간에 기록하는 중 오류가 발생했습니다.', 'error');
+      }
+    }
+
+    function loadQnaPosts() {
+      try {
+        const raw = localStorage.getItem(QNA_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(QNA_STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_QNA));
+          return JSON.parse(JSON.stringify(DEFAULT_SAMPLE_QNA));
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          localStorage.setItem(QNA_STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_QNA));
+          return JSON.parse(JSON.stringify(DEFAULT_SAMPLE_QNA));
+        }
+        return parsed;
+      } catch (err) {
+        console.error('Q&A 데이터 로드 실패:', err);
+        return JSON.parse(JSON.stringify(DEFAULT_SAMPLE_QNA));
+      }
+    }
+
+    function saveQnaPosts(posts) {
+      try {
+        localStorage.setItem(QNA_STORAGE_KEY, JSON.stringify(posts));
+      } catch (err) {
+        console.error('Q&A 데이터 저장 실패:', err);
+        showToast('문의 데이터를 저장하는 중 오류가 발생했습니다.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colorMap = {
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-rose-700 text-white border-rose-600',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        info: 'bg-navy text-white border-slate-700',
+      };
+      const iconMap = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'info',
+      };
+
+      toast.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconMap[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <span class="leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      safeCreateIcons();
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-4');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    /**
+     * =====================================================================
+     * 3. 뷰 전환 및 내비게이션 상태 관리 (5개 탭)
+     * =====================================================================
+     */
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view-section').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // 데스크톱 탭 하이라이트
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-navy text-white shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-navy transition-all flex items-center gap-1.5 whitespace-nowrap';
+      });
+
+      // 모바일 탭 하이라이트
+      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+        const active = btn.dataset.navMobile === viewName;
+        btn.className = active
+          ? 'nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-bold text-center bg-navy text-white transition'
+          : 'nav-btn-mobile flex-1 whitespace-nowrap px-2 py-2 rounded-lg text-xs font-semibold text-center text-slate-600 bg-slate-100/80 transition';
+      });
+
+      if (viewName === 'qna') {
+        renderQnaView();
+      }
+      if (viewName === 'admin' && isAdminUnlocked) {
+        renderAdminDashboard();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      safeCreateIcons();
+    }
+
+    /**
+     * =====================================================================
+     * 4. VIEW 1: 커리큘럼 탭 전환
+     * =====================================================================
+     */
+    function switchCurriculumTab(tabKey) {
+      document.querySelectorAll('.curr-panel').forEach((panel) => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`curr-panel-${tabKey}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.curr-tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.currTab === tabKey;
+        btn.className = isActive
+          ? 'curr-tab-btn p-4 rounded-2xl border-2 border-tealbrand bg-navy text-white text-left shadow-md transition-all'
+          : 'curr-tab-btn p-4 rounded-2xl border border-slate-200 bg-white text-navy hover:border-tealbrand/50 hover:bg-slate-50 text-left transition-all';
+      });
+
+      safeCreateIcons();
+    }
+
+    /**
+     * =====================================================================
+     * 5. VIEW 2: 참가 신청 폼 인터랙션 & 검증 & 제출
+     * =====================================================================
+     */
+    function formatPhoneInput(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length < 4) {
+        input.value = digits;
+      } else if (digits.length < 8) {
+        input.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      } else {
+        input.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+      }
+    }
+
+    function updateCharCount(textareaId, countId) {
+      const el = document.getElementById(textareaId);
+      const countEl = document.getElementById(countId);
+      if (el && countEl) {
+        countEl.textContent = el.value.length;
+      }
+    }
+
+    function handleFileSelect(file) {
+      if (!file) return;
+      const allowedExt = ['pdf', 'jpg', 'jpeg', 'png'];
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (!allowedExt.includes(ext)) {
+        showToast('PDF, JPG, PNG 형식의 파일만 첨부할 수 있습니다.', 'error');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('파일 크기는 10MB 이하로 첨부해 주세요.', 'error');
+        return;
+      }
+
+      const sizeText =
+        file.size >= 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+          : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+
+      selectedConsentFileMeta = { name: file.name, size: sizeText };
+      document.getElementById('file-placeholder').classList.add('hidden');
+      document.getElementById('file-selected-info').classList.remove('hidden');
+      document.getElementById('selected-file-name').textContent = file.name;
+      document.getElementById('selected-file-size').textContent = sizeText;
+      safeCreateIcons();
+    }
+
+    function clearSelectedFile(event) {
+      if (event) event.stopPropagation();
+      selectedConsentFileMeta = null;
+      document.getElementById('consentFile').value = '';
+      document.getElementById('file-placeholder').classList.remove('hidden');
+      document.getElementById('file-selected-info').classList.add('hidden');
+    }
+
+    function setupDragAndDrop() {
+      const dropzone = document.getElementById('file-dropzone');
+      if (!dropzone) return;
+
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-tealbrand', 'bg-tealbrand-soft/30');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((ev) => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-tealbrand', 'bg-tealbrand-soft/30');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) {
+          handleFileSelect(files[0]);
+        }
+      });
+    }
+
+    function generateNextRegId(list) {
+      let maxNum = 0;
+      list.forEach((item) => {
+        const match = String(item.id || '').match(/RF2027-(\d+)/);
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return `RF2027-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    function focusAndWarn(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.focus();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast(message, 'error');
+    }
+
+    async function handleApplicationSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+
+      const orgName = document.getElementById('orgName').value.trim();
+      const facilityType = document.getElementById('facilityType').value;
+      const district = document.getElementById('district').value;
+      const staffCount = parseInt(document.getElementById('staffCount').value, 10);
+      const hasItStaffEl = form.querySelector('input[name="hasItStaff"]:checked');
+      const applicantName = document.getElementById('applicantName').value.trim();
+      const applicantRole = document.getElementById('applicantRole').value.trim();
+      const applicantPhone = document.getElementById('applicantPhone').value.trim();
+      const applicantEmail = document.getElementById('applicantEmail').value.trim();
+      const answerChallenge = document.getElementById('answerChallenge').value.trim();
+      const answerAutomation = document.getElementById('answerAutomation').value.trim();
+      const answerSpread = document.getElementById('answerSpread').value.trim();
+      const agreeSchedule = document.getElementById('agreeSchedule').checked;
+      const agreeNetwork = document.getElementById('agreeNetwork').checked;
+      const agreePrivacy = document.getElementById('agreePrivacy').checked;
+
+      if (!orgName) return focusAndWarn('orgName', '기관명을 입력해 주세요.');
+      if (!facilityType) return focusAndWarn('facilityType', '시설유형을 선택해 주세요.');
+      if (!district) return focusAndWarn('district', '소재지(구·군)를 선택해 주세요.');
+      if (!staffCount || staffCount < 1) return focusAndWarn('staffCount', '상근 직원 수를 올바르게 입력해 주세요.');
+      if (!hasItStaffEl) {
+        showToast('전산 전담인력 유무를 선택해 주세요.', 'error');
+        return;
+      }
+      if (!applicantName) return focusAndWarn('applicantName', '참여 실무자 성명을 입력해 주세요.');
+      if (!applicantRole) return focusAndWarn('applicantRole', '부서/직위를 입력해 주세요.');
+      if (!/^01[0-9]-\d{3,4}-\d{4}$/.test(applicantPhone)) {
+        return focusAndWarn('applicantPhone', '휴대전화 번호를 올바른 형식(010-0000-0000)으로 입력해 주세요.');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail)) {
+        return focusAndWarn('applicantEmail', '올바른 이메일 주소를 입력해 주세요.');
+      }
+      if (answerChallenge.length < 20) {
+        return focusAndWarn('answerChallenge', '문항 ① 행정·협업의 어려움을 20자 이상 구체적으로 작성해 주세요.');
+      }
+      if (answerAutomation.length < 20) {
+        return focusAndWarn('answerAutomation', '문항 ② 개선·자동화 희망 업무를 20자 이상 구체적으로 작성해 주세요.');
+      }
+      if (answerSpread.length < 15) {
+        return focusAndWarn('answerSpread', '문항 ③ 기관 내 정착 및 확산 계획을 15자 이상 작성해 주세요.');
+      }
+      if (!agreeSchedule || !agreeNetwork || !agreePrivacy) {
+        showToast('필수 확약 및 개인정보 동의 항목에 모두 체크해 주세요.', 'error');
+        return;
+      }
+      if (!selectedConsentFileMeta) {
+        showToast('기관장 참여 동의서 파일(날인본)을 첨부해 주세요.', 'error');
+        document.getElementById('file-dropzone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const currentTools = Array.from(form.querySelectorAll('input[name="currentTools"]:checked')).map((el) => el.value);
+      const list = loadApplicants();
+      const newRegId = generateNextRegId(list);
+
+      const newApplication = {
+        id: newRegId,
+        submittedAt: formatNowTimestamp(),
+        orgName,
+        facilityType,
+        district,
+        staffCount,
+        hasItStaff: hasItStaffEl.value,
+        applicantName,
+        applicantRole,
+        applicantPhone,
+        applicantEmail,
+        currentTools: currentTools.length > 0 ? currentTools : ['미선택'],
+        answerChallenge,
+        answerAutomation,
+        answerSpread,
+        fileName: selectedConsentFileMeta.name,
+        fileSize: selectedConsentFileMeta.size,
+        status: '접수완료',
+      };
+
+      list.unshift(newApplication);
+      saveApplicants(list);
+      latestSubmittedApp = newApplication;
+
+      if (GAS_ENDPOINT_URL) {
+        try {
+          await fetch(GAS_ENDPOINT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newApplication),
+          });
+        } catch (err) {
+          console.warn('Google Apps Script 전송 중 경고:', err);
+        }
+      }
+
+      document.getElementById('apply-form-container').classList.add('hidden');
+      document.getElementById('apply-success-container').classList.remove('hidden');
+      document.getElementById('success-reg-id').textContent = newRegId;
+      document.getElementById('success-summary-text').textContent = `${orgName} (${applicantName} / ${applicantPhone}) · ${newApplication.submittedAt} 접수`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      safeCreateIcons();
+      showToast(`접수번호 ${newRegId}로 신청이 완료되었습니다.`, 'success');
+    }
+
+    function copyRegistrationId() {
+      const regId = document.getElementById('success-reg-id').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = regId;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`접수번호(${regId})가 클립보드에 복사되었습니다.`, 'success');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 접수번호를 직접 메모해 주세요.', 'warning');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function goToCheckWithLatest() {
+      switchView('check');
+      if (latestSubmittedApp) {
+        document.getElementById('lookupRegId').value = latestSubmittedApp.id;
+        document.getElementById('lookupOrg').value = '';
+        document.getElementById('lookupPhoneLast4').value = '';
+        renderLookupResult(latestSubmittedApp);
+      }
+    }
+
+    function resetApplicationForm() {
+      document.getElementById('application-form').reset();
+      clearSelectedFile();
+      updateCharCount('answerChallenge', 'count-challenge');
+      updateCharCount('answerAutomation', 'count-automation');
+      updateCharCount('answerSpread', 'count-spread');
+      document.getElementById('apply-success-container').classList.add('hidden');
+      document.getElementById('apply-form-container').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =====================================================================
+     * 7. VIEW 3: 접수 확인 로직
+     * =====================================================================
+     */
+    function fillSampleLookup(orgName, last4) {
+      document.getElementById('lookupOrg').value = orgName;
+      document.getElementById('lookupPhoneLast4').value = last4;
+      document.getElementById('lookupRegId').value = '';
+      performLookup();
+    }
+
+    function handleLookupSubmit(event) {
+      event.preventDefault();
+      performLookup();
+    }
+
+    function performLookup() {
+      const orgQuery = document.getElementById('lookupOrg').value.trim();
+      const phoneLast4 = document.getElementById('lookupPhoneLast4').value.trim();
+      const regIdQuery = document.getElementById('lookupRegId').value.trim().toUpperCase();
+      const list = loadApplicants();
+
+      let matched = null;
+      if (regIdQuery) {
+        matched = list.find((item) => item.id.toUpperCase() === regIdQuery);
+      } else if (orgQuery && phoneLast4) {
+        matched = list.find((item) => {
+          const digits = item.applicantPhone.replace(/\D/g, '');
+          return item.orgName.includes(orgQuery) && digits.endsWith(phoneLast4);
+        });
+      } else {
+        showToast('접수번호를 입력하거나, 기관명과 휴대전화 뒷 4자리를 모두 입력해 주세요.', 'warning');
+        return;
+      }
+
+      renderLookupResult(matched);
+    }
+
+    function getStatusBadgeHtml(status) {
+      const map = {
+        접수완료: 'bg-sky-100 text-sky-800 border-sky-200',
+        서류적격: 'bg-tealbrand-soft text-tealbrand-dark border-tealbrand/30',
+        선정: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        예비: 'bg-amber-100 text-amber-800 border-amber-300',
+        미선정: 'bg-slate-200 text-slate-600 border-slate-300',
+      };
+      const cls = map[status] || map['접수완료'];
+      return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold border ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function renderLookupResult(app) {
+      const area = document.getElementById('lookup-result-area');
+      if (!app) {
+        area.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-navy mb-1">일치하는 접수 내역을 찾을 수 없습니다</h3>
+            <p class="text-xs sm:text-sm text-slate-500">기관명, 휴대전화 뒷 4자리 또는 접수번호를 다시 확인해 주세요.</p>
+          </div>
+        `;
+        safeCreateIcons();
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy px-6 py-5 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold text-teal-300">접수번호 ${escapeHtml(app.id)} · ${escapeHtml(app.submittedAt)}</span>
+              <h3 class="text-xl font-extrabold mt-0.5">${escapeHtml(app.orgName)}</h3>
+            </div>
+            <div>${getStatusBadgeHtml(app.status)}</div>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="block text-slate-400 text-xs mb-0.5">시설유형</span>
+                <strong class="text-navy">${escapeHtml(app.facilityType)}</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="block text-slate-400 text-xs mb-0.5">소재지</span>
+                <strong class="text-navy">대구 ${escapeHtml(app.district)}</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="block text-slate-400 text-xs mb-0.5">참여 실무자</span>
+                <strong class="text-navy">${escapeHtml(app.applicantName)} (${escapeHtml(app.applicantRole)})</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="block text-slate-400 text-xs mb-0.5">전산 전담인력</span>
+                <strong class="text-navy">${escapeHtml(app.hasItStaff)} (직원 ${escapeHtml(app.staffCount)}명)</strong>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <h4 class="text-xs font-extrabold text-tealbrand mb-1.5">① 현재 기관의 행정·협업 어려움</h4>
+                <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(app.answerChallenge)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <h4 class="text-xs font-extrabold text-tealbrand mb-1.5">② 개선·자동화 희망 구체적 업무</h4>
+                <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(app.answerAutomation)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <h4 class="text-xs font-extrabold text-tealbrand mb-1.5">③ 교육 수료 후 기관 내 정착·확산 계획</h4>
+                <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(app.answerSpread)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-tealbrand-soft/60 border border-tealbrand/20">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="paperclip" class="w-4 h-4 text-tealbrand shrink-0"></i>
+                <div class="min-w-0">
+                  <span class="block text-xs text-slate-500">제출된 기관장 참여 동의서</span>
+                  <span class="block text-sm font-bold text-navy truncate">${escapeHtml(app.fileName)} (${escapeHtml(app.fileSize)})</span>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 shrink-0">첨부 확인됨</span>
+            </div>
+          </div>
+        </div>
+      `;
+      safeCreateIcons();
+    }
+
+    /**
+     * =====================================================================
+     * 8. VIEW 4: 신청 문의 Q&A 게시판 로직 (공개/비공개 · 비밀번호 · 댓글/답변)
+     * =====================================================================
+     */
+    function getQnaStatusBadgeHtml(status) {
+      if (status === '답변 완료') {
+        return '<span class="inline-flex items-center bg-[#DCFCE7] text-[#15803D] text-xs font-bold px-2.5 py-1 rounded-md shrink-0 whitespace-nowrap">답변 완료</span>';
+      }
+      return '<span class="inline-flex items-center bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-md shrink-0 whitespace-nowrap">답변 대기</span>';
+    }
+
+    function toggleQnaWriteForm(forceState) {
+      isQnaWriteOpen = typeof forceState === 'boolean' ? forceState : !isQnaWriteOpen;
+      const card = document.getElementById('qna-write-card');
+      const btn = document.getElementById('qna-toggle-write-btn');
+
+      if (card) {
+        card.classList.toggle('hidden', !isQnaWriteOpen);
+      }
+      if (btn) {
+        if (isQnaWriteOpen) {
+          btn.textContent = '작성 닫기';
+          btn.className = 'self-start sm:self-auto bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm transition active:scale-95 shrink-0';
+        } else {
+          btn.textContent = '질문하기';
+          btn.className = 'self-start sm:self-auto bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold px-5 py-2.5 rounded-xl shadow-sm text-sm transition active:scale-95 shrink-0';
+        }
+      }
+
+      if (isQnaWriteOpen) {
+        setTimeout(() => document.getElementById('qnaTitle')?.focus(), 50);
+      }
+    }
+
+    function renderQnaView() {
+      const adminBanner = document.getElementById('qna-admin-banner');
+      if (adminBanner) {
+        adminBanner.classList.toggle('hidden', !isAdminUnlocked);
+      }
+
+      const posts = loadQnaPosts();
+      const listCard = document.getElementById('qna-list-card');
+      if (!listCard) return;
+
+      if (posts.length === 0) {
+        listCard.innerHTML = `
+          <div class="py-14 px-6 text-center text-slate-400 text-sm">
+            등록된 문의글이 아직 없습니다. 우측 상단의 <strong class="text-slate-600">질문하기</strong> 버튼으로 첫 문의를 남겨 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listCard.innerHTML = posts
+        .map((post) => {
+          const isLockedForUser = post.isSecret && !isAdminUnlocked;
+          const replyCount = Array.isArray(post.replies) ? post.replies.length : 0;
+
+          let titleHtml = '';
+          if (isLockedForUser) {
+            titleHtml = `
+              <span class="inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-slate-800 font-medium min-w-0">
+                <span aria-hidden="true">🔒</span>
+                <span class="truncate">비밀글입니다</span>
+              </span>
+            `;
+          } else if (post.isSecret && isAdminUnlocked) {
+            titleHtml = `
+              <span class="inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-slate-800 font-medium min-w-0">
+                <span aria-hidden="true">🔒</span>
+                <span class="truncate">${escapeHtml(post.title)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold shrink-0">[비공개]</span>
+                ${replyCount > 0 ? `<span class="text-xs font-bold text-[#1D63FF] shrink-0">[${replyCount}]</span>` : ''}
+              </span>
+            `;
+          } else {
+            titleHtml = `
+              <span class="inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-slate-800 font-medium min-w-0">
+                <span class="truncate">${escapeHtml(post.title)}</span>
+                ${replyCount > 0 ? `<span class="text-xs font-bold text-[#1D63FF] shrink-0">[${replyCount}]</span>` : ''}
+              </span>
+            `;
+          }
+
+          const authorText = isLockedForUser ? '비공개' : (post.author || '익명');
+
+          return `
+            <button
+              type="button"
+              onclick="handleQnaRowClick('${escapeHtml(post.id)}')"
+              class="w-full px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-slate-50/90 transition focus:outline-none focus:bg-slate-50"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                ${getQnaStatusBadgeHtml(post.status)}
+                ${titleHtml}
+              </div>
+              <div class="flex items-center justify-end gap-3.5 text-xs sm:text-sm text-slate-400 shrink-0 pl-1 sm:pl-0">
+                <span class="truncate max-w-[140px]">${escapeHtml(authorText)}</span>
+                <span class="tabular-nums whitespace-nowrap">${escapeHtml(post.createdAt)}</span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      updateAdminUnansweredBadge();
+      safeCreateIcons();
+    }
+
+    function handleQnaSubmit(event) {
+      event.preventDefault();
+
+      const title = document.getElementById('qnaTitle').value.trim();
+      const author = document.getElementById('qnaAuthor').value.trim();
+      const content = document.getElementById('qnaContent').value.trim();
+      const visibility = document.querySelector('input[name="qnaVisibility"]:checked')?.value || 'public';
+      const password = document.getElementById('qnaPassword').value.trim();
+
+      if (!title) return focusAndWarn('qnaTitle', '문의 제목을 입력해 주세요.');
+      if (!content) return focusAndWarn('qnaContent', '문의 내용을 입력해 주세요.');
+      if (password.length < 4) {
+        return focusAndWarn('qnaPassword', '비밀번호는 4자 이상 입력해 주세요.');
+      }
+
+      const posts = loadQnaPosts();
+      const newPost = {
+        id: `QNA-${Date.now().toString().slice(-6)}`,
+        title,
+        author: author || '익명',
+        content,
+        isSecret: visibility === 'secret',
+        password,
+        status: '답변 대기',
+        createdAt: formatTodayDate(),
+        replies: [],
+      };
+
+      posts.unshift(newPost);
+      saveQnaPosts(posts);
+
+      document.getElementById('qna-write-form').reset();
+      toggleQnaWriteForm(false);
+      renderQnaView();
+      showToast('문의가 정상적으로 등록되었습니다.', 'success');
+    }
+
+    function handleQnaRowClick(postId) {
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      if (post.isSecret && !isAdminUnlocked) {
+        pendingUnlockQnaId = postId;
+        const input = document.getElementById('qnaUnlockInput');
+        if (input) input.value = '';
+        document.getElementById('qna-password-modal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        safeCreateIcons();
+        setTimeout(() => input?.focus(), 60);
+        return;
+      }
+
+      openQnaDetailModal(postId);
+    }
+
+    function closeQnaPasswordModal() {
+      pendingUnlockQnaId = null;
+      document.getElementById('qna-password-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleQnaPasswordUnlock(event) {
+      event.preventDefault();
+      if (!pendingUnlockQnaId) return;
+
+      const entered = document.getElementById('qnaUnlockInput').value.trim();
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === pendingUnlockQnaId);
+      if (!post) {
+        closeQnaPasswordModal();
+        return;
+      }
+
+      if (entered === post.password || entered === ADMIN_PASSCODE) {
+        const targetId = pendingUnlockQnaId;
+        closeQnaPasswordModal();
+        openQnaDetailModal(targetId);
+      } else {
+        showToast('비밀번호가 일치하지 않습니다.', 'error');
+        document.getElementById('qnaUnlockInput')?.select();
+      }
+    }
+
+    function openQnaDetailModal(postId) {
+      currentOpenQnaId = postId;
+      isAdminConfirmingQnaDelete = false;
+      isUserQnaDeleteOpen = false;
+
+      renderQnaDetailModal();
+      document.getElementById('qna-detail-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      safeCreateIcons();
+    }
+
+    function closeQnaDetailModal() {
+      currentOpenQnaId = null;
+      isAdminConfirmingQnaDelete = false;
+      isUserQnaDeleteOpen = false;
+      document.getElementById('qna-detail-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderQnaDetailModal() {
+      if (!currentOpenQnaId) return;
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === currentOpenQnaId);
+      if (!post) {
+        closeQnaDetailModal();
+        return;
+      }
+
+      // 헤더 배지 업데이트
+      document.getElementById('qna-detail-status-badge').innerHTML = getQnaStatusBadgeHtml(post.status);
+      document.getElementById('qna-detail-secret-badge').innerHTML = post.isSecret
+        ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">🔒 비공개 글</span>'
+        : '<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">공개 글</span>';
+
+      const replies = Array.isArray(post.replies) ? post.replies : [];
+
+      const repliesHtml =
+        replies.length === 0
+          ? `
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-center text-xs sm:text-sm text-slate-400">
+              아직 등록된 답변이 없습니다. 담당자 확인 후 신속히 답변드리겠습니다.
+            </div>
+          `
+          : replies
+              .map((rep) => {
+                if (rep.isAdmin) {
+                  return `
+                    <div class="rounded-2xl bg-tealbrand-soft/60 border border-tealbrand/30 p-4 sm:p-5">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-extrabold">복지관 담당자 공식 답변</span>
+                          <span class="text-xs font-bold text-navy">${escapeHtml(rep.author)}</span>
+                        </div>
+                        <span class="text-xs text-slate-500 tabular-nums">${escapeHtml(rep.createdAt)}</span>
+                      </div>
+                      <p class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(rep.content)}</p>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-slate-700">${escapeHtml(rep.author || '익명')}</span>
+                      <span class="text-xs text-slate-400 tabular-nums">${escapeHtml(rep.createdAt)}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(rep.content)}</p>
+                  </div>
+                `;
+              })
+              .join('');
+
+      // 하단 댓글 / 공식 답변 작성 폼 + 삭제 영역
+      let actionAreaHtml = '';
+      if (isAdminUnlocked) {
+        const adminDeleteBlock = isAdminConfirmingQnaDelete
+          ? `
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-rose-600">정말 이 게시글을 삭제할까요?</span>
+              <button type="button" onclick="confirmAdminDeleteQna()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">삭제 확인</button>
+              <button type="button" onclick="toggleAdminDeleteQnaConfirm(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-bold transition">취소</button>
+            </div>
+          `
+          : `
+            <button type="button" onclick="toggleAdminDeleteQnaConfirm(true)" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              게시글 삭제 (관리자)
+            </button>
+          `;
+
+        actionAreaHtml = `
+          <div class="rounded-2xl bg-slate-50 border border-navy/15 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-navy">
+              <i data-lucide="shield-check" class="w-4 h-4 text-tealbrand"></i>
+              관리자 모드 — 복지관 담당자 공식 답변 작성
+            </div>
+            <form onsubmit="handleAdminReplySubmit(event)" class="space-y-3">
+              <textarea
+                id="qnaAdminReplyInput"
+                rows="3"
+                required
+                placeholder="신청 기관 담당자에게 안내할 공식 답변을 입력하세요..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-tealbrand transition"
+              ></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-medium text-slate-700">
+                  <input type="checkbox" id="qnaMarkAnsweredCheck" checked class="w-4 h-4 accent-tealbrand" />
+                  <span>등록 시 '답변 완료' 상태로 변경</span>
+                </label>
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-xs sm:text-sm shadow-sm transition"
+                >
+                  공식 답변 등록
+                </button>
+              </div>
+            </form>
+            <div class="pt-3 border-t border-slate-200 flex items-center justify-end">
+              ${adminDeleteBlock}
+            </div>
+          </div>
+        `;
+      } else {
+        const userDeletePanel = isUserQnaDeleteOpen
+          ? `
+            <form onsubmit="handleUserDeleteQna(event)" class="mt-3 p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input
+                type="password"
+                id="qnaUserDeletePassword"
+                required
+                placeholder="작성 시 비밀번호 입력"
+                class="flex-1 px-3 py-2 rounded-lg border border-rose-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
+              />
+              <div class="flex items-center gap-2">
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition whitespace-nowrap">
+                  삭제 실행
+                </button>
+                <button type="button" onclick="toggleUserDeleteQnaPanel(false)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-bold transition whitespace-nowrap">
+                  취소
+                </button>
+              </div>
+            </form>
+          `
+          : '';
+
+        actionAreaHtml = `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+            <h4 class="text-xs font-extrabold text-slate-700">추가 댓글 남기기</h4>
+            <form onsubmit="handleUserCommentSubmit(event)" class="space-y-2.5">
+              <input
+                type="text"
+                id="qnaUserCommentAuthor"
+                maxlength="40"
+                placeholder="작성자 (선택, 미입력 시 익명)"
+                class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63FF] transition"
+              />
+              <textarea
+                id="qnaUserCommentInput"
+                rows="2"
+                required
+                placeholder="추가로 궁금한 사항이나 댓글을 남겨 주세요."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1D63FF] transition"
+              ></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="toggleUserDeleteQnaPanel()"
+                  class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition flex items-center gap-1"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  게시글 삭제
+                </button>
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-xl bg-[#1D63FF] hover:bg-[#1552D6] text-white font-bold text-xs sm:text-sm transition"
+                >
+                  댓글 등록
+                </button>
+              </div>
+            </form>
+            ${userDeletePanel}
+          </div>
+        `;
+      }
+
+      document.getElementById('qna-detail-body').innerHTML = `
+        <!-- 질문 본문 -->
+        <div class="pb-5 border-b border-slate-100">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-2">
+            ${escapeHtml(post.title)}
+          </h3>
+          <div class="flex items-center gap-3 text-xs text-slate-400 mb-4">
+            <span class="font-semibold text-slate-600">${escapeHtml(post.author || '익명')}</span>
+            <span>·</span>
+            <span class="tabular-nums">${escapeHtml(post.createdAt)}</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-4 sm:p-5 text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+            ${escapeHtml(post.content)}
+          </div>
+        </div>
+
+        <!-- 답변 / 댓글 스레드 -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">
+            답변 및 댓글 (${replies.length})
+          </h4>
+          ${repliesHtml}
+        </div>
+
+        <!-- 답변 / 댓글 작성 폼 -->
+        ${actionAreaHtml}
+      `;
+
+      safeCreateIcons();
+    }
+
+    function handleAdminReplySubmit(event) {
+      event.preventDefault();
+      if (!currentOpenQnaId || !isAdminUnlocked) return;
+
+      const content = document.getElementById('qnaAdminReplyInput')?.value.trim();
+      const markAnswered = document.getElementById('qnaMarkAnsweredCheck')?.checked ?? true;
+
+      if (!content) {
+        showToast('공식 답변 내용을 입력해 주세요.', 'error');
+        return;
+      }
+
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === currentOpenQnaId);
+      if (!post) return;
+
+      if (!Array.isArray(post.replies)) post.replies = [];
+      post.replies.push({
+        id: `REP-${Date.now()}`,
+        author: '대구광역시달구벌종합복지관 담당자',
+        isAdmin: true,
+        content,
+        createdAt: formatNowTimestamp(),
+      });
+
+      if (markAnswered) {
+        post.status = '답변 완료';
+      }
+
+      saveQnaPosts(posts);
+      renderQnaView();
+      renderQnaDetailModal();
+      showToast('복지관 공식 답변이 등록되었습니다.', 'success');
+    }
+
+    function handleUserCommentSubmit(event) {
+      event.preventDefault();
+      if (!currentOpenQnaId) return;
+
+      const author = document.getElementById('qnaUserCommentAuthor')?.value.trim() || '익명';
+      const content = document.getElementById('qnaUserCommentInput')?.value.trim();
+
+      if (!content) {
+        showToast('댓글 내용을 입력해 주세요.', 'error');
+        return;
+      }
+
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === currentOpenQnaId);
+      if (!post) return;
+
+      if (!Array.isArray(post.replies)) post.replies = [];
+      post.replies.push({
+        id: `REP-${Date.now()}`,
+        author,
+        isAdmin: false,
+        content,
+        createdAt: formatNowTimestamp(),
+      });
+
+      saveQnaPosts(posts);
+      renderQnaView();
+      renderQnaDetailModal();
+      showToast('댓글이 등록되었습니다.', 'success');
+    }
+
+    function toggleAdminDeleteQnaConfirm(state) {
+      isAdminConfirmingQnaDelete = state;
+      renderQnaDetailModal();
+    }
+
+    function confirmAdminDeleteQna() {
+      if (!currentOpenQnaId || !isAdminUnlocked) return;
+      const posts = loadQnaPosts().filter((p) => p.id !== currentOpenQnaId);
+      saveQnaPosts(posts);
+      closeQnaDetailModal();
+      renderQnaView();
+      showToast('문의 게시글이 삭제되었습니다.', 'info');
+    }
+
+    function toggleUserDeleteQnaPanel(forceState) {
+      isUserQnaDeleteOpen = typeof forceState === 'boolean' ? forceState : !isUserQnaDeleteOpen;
+      renderQnaDetailModal();
+      if (isUserQnaDeleteOpen) {
+        setTimeout(() => document.getElementById('qnaUserDeletePassword')?.focus(), 50);
+      }
+    }
+
+    function handleUserDeleteQna(event) {
+      event.preventDefault();
+      if (!currentOpenQnaId) return;
+
+      const entered = document.getElementById('qnaUserDeletePassword')?.value.trim();
+      const posts = loadQnaPosts();
+      const post = posts.find((p) => p.id === currentOpenQnaId);
+      if (!post) return;
+
+      if (entered === post.password || entered === ADMIN_PASSCODE) {
+        const nextPosts = posts.filter((p) => p.id !== currentOpenQnaId);
+        saveQnaPosts(nextPosts);
+        closeQnaDetailModal();
+        renderQnaView();
+        showToast('게시글이 삭제되었습니다.', 'info');
+      } else {
+        showToast('비밀번호가 일치하지 않아 삭제할 수 없습니다.', 'error');
+      }
+    }
+
+    function updateAdminUnansweredBadge() {
+      const badge = document.getElementById('admin-unanswered-badge');
+      if (!badge) return;
+      const posts = loadQnaPosts();
+      const pendingCount = posts.filter((p) => p.status !== '답변 완료').length;
+      badge.textContent = `미답변 ${pendingCount}건`;
+      badge.className =
+        pendingCount > 0
+          ? 'px-2 py-0.5 rounded-full bg-amber-300 text-navy text-[11px] font-extrabold'
+          : 'px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold';
+    }
+
+    /**
+     * =====================================================================
+     * 9. VIEW 5: 관리자 대시보드 로직
+     * =====================================================================
+     */
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPasscode').value.trim();
+      if (input === ADMIN_PASSCODE) {
+        isAdminUnlocked = true;
+        document.getElementById('adminPasscode').value = '';
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard-content').classList.remove('hidden');
+        renderAdminDashboard();
+        showToast('관리자 대시보드에 로그인되었습니다.', 'success');
+      } else {
+        showToast('비밀번호가 일치하지 않습니다.', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      document.getElementById('admin-dashboard-content').classList.add('hidden');
+      document.getElementById('admin-lock-screen').classList.remove('hidden');
+      showToast('관리자 화면이 잠겼습니다.', 'info');
+    }
+
+    function renderAdminDashboard() {
+      const list = loadApplicants();
+      const total = list.length;
+      const selectedCount = list.filter((a) => a.status === '선정').length;
+      const qualifiedCount = list.filter((a) => ['서류적격', '선정', '예비'].includes(a.status)).length;
+      const noItCount = list.filter((a) => a.hasItStaff === '없음').length;
+      const noItPct = total > 0 ? Math.round((noItCount / total) * 100) : 0;
+      const ratio = (total / 10).toFixed(1);
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-selected-sub').textContent = `현재 최종 선정: ${selectedCount}개소 / 10개소 목표`;
+      document.getElementById('kpi-ratio').textContent = `${ratio} : 1`;
+      document.getElementById('kpi-qualified').textContent = qualifiedCount;
+      document.getElementById('kpi-no-it').textContent = `${noItPct}%`;
+      document.getElementById('kpi-no-it-sub').textContent = `전산 전담인력 없음 ${noItCount}개소 / 전체 ${total}개소`;
+
+      // 미답변 Q&A 배지 동기화
+      updateAdminUnansweredBadge();
+
+      // 시설유형별 분포 및 40%(4개소) 상한 체크
+      const barsContainer = document.getElementById('facility-distribution-bars');
+      let anyCapExceeded = false;
+
+      barsContainer.innerHTML = FACILITY_TYPES.map((type) => {
+        const typeAll = list.filter((a) => a.facilityType === type).length;
+        const typeSelected = list.filter((a) => a.facilityType === type && a.status === '선정').length;
+        const widthPct = total > 0 ? Math.round((typeAll / total) * 100) : 0;
+        const isOverCap = typeSelected > 4;
+        if (isOverCap) anyCapExceeded = true;
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                ${escapeHtml(type)}
+                ${isOverCap ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-extrabold text-[10px]">40% 상한 초과</span>' : ''}
+              </span>
+              <span class="text-slate-500">
+                접수 <strong class="text-navy">${typeAll}</strong> · 선정 <strong class="${isOverCap ? 'text-rose-600' : 'text-tealbrand'}">${typeSelected}/4</strong>
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${isOverCap ? 'bg-rose-500' : 'bg-tealbrand'}" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const capAlert = document.getElementById('type-cap-alert');
+      if (anyCapExceeded) {
+        capAlert.classList.remove('hidden');
+      } else {
+        capAlert.classList.add('hidden');
+      }
+
+      renderAdminTable();
+      safeCreateIcons();
+    }
+
+    function renderAdminTable() {
+      const list = loadApplicants();
+      const search = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+      const filterType = document.getElementById('adminFilterType')?.value || '';
+      const filterStatus = document.getElementById('adminFilterStatus')?.value || '';
+
+      const filtered = list.filter((item) => {
+        const matchesSearch =
+          !search ||
+          item.orgName.toLowerCase().includes(search) ||
+          item.applicantName.toLowerCase().includes(search) ||
+          item.id.toLowerCase().includes(search);
+        const matchesType = !filterType || item.facilityType === filterType;
+        const matchesStatus = !filterStatus || item.status === filterStatus;
+        return matchesSearch && matchesType && matchesStatus;
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-400 text-sm">
+              조건에 해당하는 신청 기관이 없습니다.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const statuses = ['접수완료', '서류적격', '선정', '예비', '미선정'];
+
+      tbody.innerHTML = filtered
+        .map((item) => {
+          const options = statuses
+            .map((s) => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`)
+            .join('');
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3.5 px-4 font-mono text-xs font-bold text-tealbrand whitespace-nowrap">
+                ${escapeHtml(item.id)}
+                <span class="block text-[10px] font-sans font-normal text-slate-400">${escapeHtml(item.submittedAt)}</span>
+              </td>
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-navy">${escapeHtml(item.orgName)}</div>
+                <div class="text-xs text-slate-500">대구 ${escapeHtml(item.district)} · 직원 ${escapeHtml(item.staffCount)}명</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${escapeHtml(item.facilityType)}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-semibold text-slate-800">${escapeHtml(item.applicantName)} <span class="text-xs text-slate-500 font-normal">(${escapeHtml(item.applicantRole)})</span></div>
+                <div class="text-xs text-slate-500">${escapeHtml(item.applicantPhone)}</div>
+              </td>
+              <td class="py-3.5 px-4 text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${item.hasItStaff === '없음' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
+                  ${escapeHtml(item.hasItStaff)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4">
+                <select
+                  onchange="updateApplicantStatus('${escapeHtml(item.id)}', this.value)"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand"
+                >
+                  ${options}
+                </select>
+              </td>
+              <td class="py-3.5 px-4 text-center">
+                <button
+                  type="button"
+                  onclick="openDetailModal('${escapeHtml(item.id)}')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-navy hover:text-white text-navy text-xs font-bold transition"
+                >
+                  상세보기
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateApplicantStatus(regId, newStatus) {
+      const list = loadApplicants();
+      const target = list.find((a) => a.id === regId);
+      if (!target) return;
+
+      target.status = newStatus;
+      saveApplicants(list);
+      renderAdminDashboard();
+      showToast(`${target.orgName}의 심사상태가 '${newStatus}'(으)로 변경되었습니다.`, 'success');
+    }
+
+    function openDetailModal(regId) {
+      const list = loadApplicants();
+      const app = list.find((a) => a.id === regId);
+      if (!app) return;
+
+      currentDetailAppId = regId;
+      document.getElementById('detail-reg-id').textContent = `${app.id} · ${app.submittedAt} 접수`;
+      document.getElementById('detail-org-name').textContent = `${app.orgName} (${app.facilityType})`;
+      document.getElementById('detail-status-select').value = app.status;
+
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+          <div><span class="text-slate-400">소재지:</span> <strong class="text-navy">대구광역시 ${escapeHtml(app.district)}</strong></div>
+          <div><span class="text-slate-400">상근 직원 수 / 전산인력:</span> <strong class="text-navy">${escapeHtml(app.staffCount)}명 / 전산인력 ${escapeHtml(app.hasItStaff)}</strong></div>
+          <div><span class="text-slate-400">참여 실무자:</span> <strong class="text-navy">${escapeHtml(app.applicantName)} (${escapeHtml(app.applicantRole)})</strong></div>
+          <div><span class="text-slate-400">연락처 / 이메일:</span> <strong class="text-navy">${escapeHtml(app.applicantPhone)} / ${escapeHtml(app.applicantEmail)}</strong></div>
+          <div class="sm:col-span-2"><span class="text-slate-400">현재 활용 도구:</span> <strong class="text-navy">${escapeHtml((app.currentTools || []).join(', '))}</strong></div>
+          <div class="sm:col-span-2"><span class="text-slate-400">첨부 동의서:</span> <strong class="text-tealbrand">${escapeHtml(app.fileName)} (${escapeHtml(app.fileSize)})</strong></div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-xs font-extrabold text-tealbrand mb-1">① 현재 기관에서 겪고 있는 가장 큰 행정·협업의 어려움</h4>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 leading-relaxed whitespace-pre-line text-slate-700">${escapeHtml(app.answerChallenge)}</div>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-tealbrand mb-1">② 「새로고침」으로 개선·자동화하고 싶은 구체적 업무 1~2가지</h4>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 leading-relaxed whitespace-pre-line text-slate-700">${escapeHtml(app.answerAutomation)}</div>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-tealbrand mb-1">③ 교육 수료 후 기관 내 정착 및 직원 전파·확산 계획</h4>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 leading-relaxed whitespace-pre-line text-slate-700">${escapeHtml(app.answerSpread)}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      safeCreateIcons();
+    }
+
+    function updateStatusFromDetailModal() {
+      if (!currentDetailAppId) return;
+      const newStatus = document.getElementById('detail-status-select').value;
+      updateApplicantStatus(currentDetailAppId, newStatus);
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      currentDetailAppId = null;
+    }
+
+    /**
+     * UTF-8 BOM 포함 CSV 내보내기 (MS Excel 한글 깨짐 방지)
+     */
+    function exportApplicantsCSV() {
+      const list = loadApplicants();
+      if (list.length === 0) {
+        showToast('내보낼 접수 데이터가 없습니다.', 'warning');
+        return;
+      }
+
+      const headers = [
+        '접수번호',
+        '접수일시',
+        '심사상태',
+        '기관명',
+        '시설유형',
+        '소재지(구군)',
+        '상근직원수',
+        '전산전담인력',
+        '실무자성명',
+        '부서/직위',
+        '휴대전화',
+        '이메일',
+        '현재활용도구',
+        '1.행정협업어려움',
+        '2.개선자동화계획',
+        '3.기관내정착확산계획',
+        '동의서파일명',
+      ];
+
+      const escapeCsv = (val) => {
+        const str = String(val ?? '').replace(/\r?\n/g, ' ');
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const rows = list.map((a) =>
+        [
+          a.id,
+          a.submittedAt,
+          a.status,
+          a.orgName,
+          a.facilityType,
+          a.district,
+          a.staffCount,
+          a.hasItStaff,
+          a.applicantName,
+          a.applicantRole,
+          a.applicantPhone,
+          a.applicantEmail,
+          (a.currentTools || []).join(' / '),
+          a.answerChallenge,
+          a.answerAutomation,
+          a.answerSpread,
+          a.fileName,
+        ]
+          .map(escapeCsv)
+          .join(',')
+      );
+
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `2027_새로고침_참가신청현황_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`총 ${list.length}개 기관 신청 현황을 엑셀(CSV) 파일로 다운로드했습니다.`, 'success');
+    }
+
+    /**
+     * =====================================================================
+     * 10. 초기화 실행
+     * =====================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadApplicants();
+      loadQnaPosts();
+      switchView('poster');
+      switchCurriculumTab('basic');
+      setupDragAndDrop();
+      updateAdminUnansweredBadge();
+
+      const form = document.getElementById('application-form');
+      if (form) {
+        form.addEventListener('submit', handleApplicationSubmit);
+      }
+
+      // ESC 키로 열려 있는 모든 모달 닫기
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeConsentModal();
+          closeDetailModal();
+          closeQnaPasswordModal();
+          closeQnaDetailModal();
+        }
+      });
+
+      // 모달 바깥 배경 클릭 시 닫기
+      ['consent-modal', 'detail-modal', 'qna-password-modal', 'qna-detail-modal'].forEach((modalId) => {
+        const el = document.getElementById(modalId);
+        if (el) {
+          el.addEventListener('click', (e) => {
+            if (e.target === el) {
+              if (modalId === 'consent-modal') closeConsentModal();
+              if (modalId === 'detail-modal') closeDetailModal();
+              if (modalId === 'qna-password-modal') closeQnaPasswordModal();
+              if (modalId === 'qna-detail-modal') closeQnaDetailModal();
+            }
+          });
+        }
+      });
+
+      safeCreateIcons();
+    });
+  </script>
+</body>
+</html>
